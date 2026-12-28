@@ -1,4 +1,10 @@
-# 글 작업실
+# 원라이트 · One Write
+
+[편집기 열기](https://ko9ma7.github.io/one-write/) · [AI 원고함](https://ko9ma7.github.io/one-write/?studio=assistant) · [검증 범위](TRANSFER.md)
+
+**AI 원고 → 원고 넣기 → 본문 한 번에 복사 → 네이버 빈 본문에서 Ctrl+V** 순서로 사용합니다. 제목은 별도입니다. 기존 전체 복사는 목록을 문자로 바꾸거나 PC 사진을 나누어 옮길 때 씁니다. 원본 양식에서는 AI로 문구 일괄 교체를 열어 같은 개수의 JSON 문자열 배열로 서식별 문구를 바꿀 수 있습니다.
+
+[기존 글 작업실](https://github.com/ko9ma7/blog-writing-studio)에서 파생한 독립 버전입니다. 두 앱의 자동 저장 공간은 분리됩니다.
 
 **만든이 · KO9MA LAB (ko9ma7)** · [사용 및 확장 설명서](GUIDE.md) · [사용 허가](LICENSE)
 
@@ -6,9 +12,9 @@
 
 **내 도구**에서 기능을 고정하거나 나만의 문단·표를 저장할 수 있습니다. 개인 설정은 현재 작업실과 브라우저에만 남습니다. 공용 버전에 추가하고 싶으면 **내 도구 → 기능 제안하기** 또는 **내 템플릿 → 공용 양식 제안**에서 내용을 확인하고 ko9ma7@naver.com으로 보내세요. 검토 후 채택된 항목을 반영합니다.
 
-[AI 스킬 ZIP 받기](https://github.com/ko9ma7/blog-writing-studio/releases/latest/download/blog-writing-studio.zip) · [Codex · Antigravity · Claude 설치와 사용 예시](INSTALL.md)
+[AI 스킬 ZIP 받기](https://github.com/ko9ma7/one-write/releases/latest/download/one-write.zip) · [Codex · Antigravity · Claude 설치와 사용 예시](INSTALL.md)
 
-[웹 편집기 열기](https://ko9ma7.github.io/blog-writing-studio/) · [LLM 작성 지침](blog-writing-studio/SKILL.md)
+[웹 편집기 열기](https://ko9ma7.github.io/one-write/) · [LLM 작성 지침](blog-writing-studio/SKILL.md)
 
 네이버 블로그용 한국어 원고를 작성하고 서식을 옮기는 독립 편집기입니다. 네이버 공식 제품이 아닙니다. 계정이나 API 키를 입력할 필요가 없습니다.
 
@@ -33,7 +39,7 @@
 
 ```md
 # 나의 기록 습관
-## 글을 쓰기 전에
+@style align=center size=24 color=#007766 line=200 | **글을 쓰기 전에**
 **한 줄**로 오늘의 주제를 정합니다.
 > 오늘 가장 오래 생각한 일은 무엇인가요?
 ---
@@ -69,9 +75,9 @@ REA의 임시 Chrome에서 비로그인 요청이 로그인 페이지로 이동�
 
 ## 스킬과 검증
 
-Codex에서는 blog-writing-studio 폴더를 사용자 스킬 디렉터리에 복사한 뒤 새 세션에서 `$blog-writing-studio`를 호출합니다. 다른 LLM은 SKILL.md의 본문을 프로젝트 지침으로 사용할 수 있습니다. 모델 가중치를 학습시키거나 외부 AI에 원고를 자동 전송하지 않습니다.
+Codex에서는 설치용 ZIP의 one-write 폴더를 사용자 스킬 디렉터리에 복사한 뒤 새 세션에서 `$one-write`를 호출합니다. 다른 LLM은 SKILL.md의 본문을 프로젝트 지침으로 사용할 수 있습니다. 모델 가중치를 학습시키거나 외부 AI에 원고를 자동 전송하지 않습니다.
 
-실행 시 빌드나 외부 라이브러리가 필요 없습니다. Chrome과 Playwright가 있는 환경에서 `node verify.cjs`로 로컬 파일을, `node verify.cjs https://ko9ma7.github.io/blog-writing-studio/`로 배포본을 검사합니다. 테스트는 독립 브라우저에서만 실행하며 네이버 로그인이나 발행이 없습니다.
+실행 시 빌드나 외부 라이브러리가 필요 없습니다. Chrome과 Playwright가 있는 환경에서 `node verify.cjs`로 로컬 파일을, `node verify.cjs https://ko9ma7.github.io/one-write/`로 배포본을 검사합니다. 테스트는 독립 브라우저에서만 실행하며 네이버 로그인이나 발행이 없습니다.
 
 ## 원본 양식으로 서식 유지하기
 

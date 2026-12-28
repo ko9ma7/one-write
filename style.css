@@ -1,37 +1,49 @@
 @font-face{font-family:"나눔고딕";src:url("fonts/NanumGothic-Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"나눔명조";src:url("fonts/NanumMyeongjo-Regular.ttf") format("truetype");font-display:swap}
 *{box-sizing:border-box}
-:root{font:14px "Malgun Gothic",sans-serif;color:#24292d;background:#f8f9fa;--line:#e3e6e8;--green:#00854b}
+:root{font:14px "Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#222c2a;background:#f5f7f7;--line:#e3e8e7;--green:#007b50;--top:138px}
 body,h2{margin:0}button,input,textarea,select{font:inherit;color:inherit}
 button,select{background:white;border:1px solid transparent;padding:6px 10px;cursor:pointer;white-space:nowrap;border-radius:4px}
 button:hover,button.on{color:var(--green);background:#e8f8f0}
 :focus-visible{outline:2px solid #009657;outline-offset:-2px}
 header,nav,.tools,footer,.row,#tabs{display:flex;align-items:center;background:white;gap:5px}
 header,nav,.tools,footer{padding:0 16px;border-bottom:1px solid var(--line)}
-header{height:44px;font-size:12px}header b{font-size:17px;letter-spacing:-1px;margin-right:auto;white-space:nowrap}
-header i{display:inline-block;background:#03b765;color:white;padding:2px 6px;border-radius:7px;margin-right:5px}
+header{height:46px;font-size:13px;gap:6px}
+header b{display:flex;align-items:center;gap:8px;font-size:18px;letter-spacing:-.9px;margin-right:auto;white-space:nowrap}
+header b svg{color:var(--green)}
+header button{min-height:32px;border-radius:6px}
+header #oneCopy{background:var(--green);border-color:var(--green);color:white;font-weight:700;padding-inline:15px}
+header #oneCopy:hover{background:#006a43}
+header #oneCopy:focus-visible{outline-color:white;outline-offset:-4px}
+header :is(#savePost,#loadPost,#files){border-color:transparent}
+#status{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 small,footer{color:#626d74;font-size:12px}small{margin-right:12px}
 header button,dialog button,#saveTemplate{border-color:var(--line)}
 .green,.green:hover{background:var(--green);color:white}
 nav,.tools{overflow-x:auto;scrollbar-width:thin}
-nav{height:60px;gap:1px}nav button{font-size:12px;min-width:50px;padding:5px 6px;flex:none}
+nav{height:58px;gap:clamp(1px,calc(4vw - 50px),12px);color:#303b39;scrollbar-width:none}nav button{font-size:12px;min-width:50px;padding:5px 6px;flex:none}
+#insert button svg{color:#455451;stroke-width:1.45}
+#insert button:hover svg,#insert button:last-child svg{color:var(--green)}
+#insert button[title="AI 원고"]{color:var(--green);font-weight:600}
 nav svg{display:block;margin:0 auto 4px;stroke:currentColor;stroke-width:1.45;fill:none;width:22px;height:22px;stroke-linecap:round;stroke-linejoin:round}
 nav :is([title="원본 양식"],[aria-label="원본 양식"]){margin-left:auto}
 nav button:last-child{color:var(--green)}
 .tools{height:34px;gap:1px;font-family:Arial,"Malgun Gothic",sans-serif;font-size:12px;box-shadow:0 1px 4px #00000009;position:relative}
 .tools button{min-width:29px;padding:3px 5px;font-size:15px}
-.tools select{padding:3px;margin-right:8px;flex:none}
+#tools #font{width:118px}
+.tools select{padding:3px;margin-right:5px;flex:none}
 .tools label{position:relative;min-width:27px;text-align:center;font-weight:bold;padding:3px}
 .tools input{width:24px;height:7px;border:0;padding:0;display:block;margin:auto;cursor:pointer}
 .tools label:focus-within{outline:2px solid var(--green)}
-main{height:calc(100dvh - 172px);display:flex;overflow:auto;align-items:flex-start}
+main{height:calc(100dvh - var(--top) - 34px);display:flex;overflow:auto;align-items:flex-start}
 article{max-width:1064px;width:100%;background:white;min-height:100%;margin:0 auto;padding:76px 80px 150px;border-inline:1px solid var(--line);min-width:0}
 article>:is(#title,#body){display:block;max-width:886px;margin-inline:auto}
-#title{width:100%;font-size:30px;border:0;border-bottom:1px solid var(--line);padding:12px 0 41px;margin-bottom:37px}
+#title{width:100%;font:32px/1.35 "나눔고딕","Malgun Gothic",sans-serif;letter-spacing:-.03em;border:0;border-bottom:1px solid var(--line);padding:12px 0 41px;margin-bottom:37px}
+article #title::placeholder{color:#737e7a}
 #title:focus{outline:none;border-color:var(--green)}
 #body,.paper{font:15px/1.8 "나눔고딕","Nanum Gothic","Malgun Gothic",sans-serif;color:#000;overflow-wrap:anywhere;white-space:pre-wrap}
 #body{min-height:50vh;outline:none;caret-color:#007644}
-#body:empty:before{content:'오늘 기록하고 싶은 이야기를 써 보세요.';color:#899399;pointer-events:none}
+article #body:empty:before{content:'오늘 기록하고 싶은 이야기를 써 보세요.';color:#6b7773;pointer-events:none}
 p{margin:0}
 :is(#body,.paper) :is(h2,h3){font-size:24px;font-weight:700;margin:0}
 :is(#body,.paper) h3{font-size:19px}
@@ -51,6 +63,8 @@ aside{position:sticky;top:0;background:white;flex:0 0 300px;height:100%;border-l
 #list button{display:flex;text-align:left;align-items:center;gap:12px;border:1px solid var(--line);box-shadow:0 2px 3px #0001;margin:8px 0;width:100%;padding:0;white-space:normal;overflow-wrap:anywhere}
 #list i{display:grid;place-items:center;flex:0 0 70px;height:70px;background:#f8f8f8;overflow:hidden}
 #list i svg{display:block;max-width:70px;max-height:70px}
+#naver{font-weight:600;text-decoration:none}
+#naver:hover{text-decoration:underline}
 footer{height:34px;justify-content:space-between;border-top:1px solid var(--line)}#warn{color:#965100}
 dialog{width:min(720px,96vw);max-height:88dvh;border:none;border-radius:10px;padding:22px;overflow:auto}
 dialog::backdrop{background:#11233155}dialog button{margin:4px}textarea{height:35vh}
@@ -58,14 +72,27 @@ dialog::backdrop{background:#11233155}dialog button{margin:4px}textarea{height:3
 #toast{position:fixed;bottom:54px;left:50%;transform:translateX(-50%);color:white;background:#253839;border-radius:7px;padding:12px 20px;width:max-content;max-width:92vw}
 @media(max-width:900px){article{padding:40px 6% 130px}header,nav,.tools,footer{padding-inline:6px}header button{padding:6px;font-size:12px}header small{display:none}header b{font-size:14px}#title{font-size:25px;padding-bottom:25px}footer{font-size:11px}header{gap:2px}#toast{white-space:normal}}
 @media(max-width:700px){
- main:has(aside:not([hidden])){height:calc((100dvh - 172px)*.54);margin-bottom:calc((100dvh - 172px)*.46)}
- aside{position:fixed;bottom:34px;top:auto;right:0;width:100%;height:calc((100dvh - 172px)*.46);border-top:1px solid var(--line);padding:8px 12px;box-shadow:0 -4px 12px #0001}
+ :root{--top:178px}
+ body #componentLayer{top:var(--top)}
+ header{display:grid;grid-template-columns:1fr repeat(4,auto);grid-template-rows:36px 36px;height:82px;gap:2px 4px;align-content:center}
+ header b{gap:4px}
+ header b svg{width:23px;height:23px}
+ header button{min-height:34px;padding:4px 5px}
+ header #copyTitle{grid-column:1/3}
+ header #oneCopy{grid-column:3/5;padding-inline:5px}
+ header #copy{grid-column:5}
+ .tools{height:38px}
+ .tools button{min-height:32px}
+ article{border:0}
+ #title{margin-bottom:26px}
+
+ main:has(aside:not([hidden])){height:calc((100dvh - var(--top) - 34px)*.54);margin-bottom:calc((100dvh - var(--top) - 34px)*.46)}
+ aside{position:fixed;bottom:34px;top:auto;right:0;width:100%;height:calc((100dvh - var(--top) - 34px)*.46);border-top:1px solid var(--line);padding:8px 12px;box-shadow:0 -4px 12px #0001}
  aside .row{margin:0;position:sticky;top:-8px;padding-block:4px}
  #tabs button{padding:6px 10px}
  #search,#saveTemplate{padding:6px;margin:4px 0}
  nav,.tools{scrollbar-width:none}
 }
-@media(max-width:405px){header i{display:none}header button{padding:6px 4px}header b{font-size:13px}}
 .pastebox{height:64px;background:#f5faf7;border:1px dashed #19815b}
 .fields label{display:grid;grid-template-columns:78px 1fr;align-items:center;color:#54635d;font-size:13px}
 .fields input{margin:4px 0;color:#111;font-size:15px}
@@ -98,7 +125,7 @@ article:has([data-slot]) #title{text-align:center;font-family:"나눔명조",ser
 #list button small{color:#067764}
 @media(min-width:1500px){
  main:has(aside:not([hidden])) article{margin:0 auto}
- aside{position:fixed;right:0;top:138px;bottom:34px;height:auto;width:300px;z-index:2}
+ aside{position:fixed;right:0;top:var(--top);bottom:34px;height:auto;width:300px;z-index:2}
  article{max-width:1048px}
 }
 @media(max-width:640px){
@@ -121,5 +148,3 @@ article:has([data-slot]) #title{text-align:center;font-family:"나눔명조",ser
 #panel button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
 #panel p{overflow-wrap:anywhere}
 @media(max-width:600px){footer span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}footer a{white-space:nowrap}#count{flex-shrink:2}}
-@media(max-width:490px){header b{font-size:0}header b i{display:inline-block;font-size:13px}header button{font-size:11px;padding:6px 4px}}
-@media(max-width:365px){header b i{display:none}header button{padding:6px 3px}}

@@ -49,7 +49,7 @@ function clean(html){
   for(const k of ['color','backgroundColor','fontWeight','fontStyle','fontSize','fontFamily','textDecorationLine','textAlign','lineHeight','verticalAlign','padding','margin','border','width','height','letterSpacing']){
    const v=node.style[k];if(v&&!/url|var\(|expression/i.test(v))n.style[k]=v
   }
-  const fs=node.className.match(/\bse-fs(\d+)\b/),align=node.className.match(/paragraph-align-(center|right|left)/);
+  const fs=node.className.match(/\bse-fs(\d+)\b/),align=node.className.match(/paragraph-align-(center|right|left|justify)/);
   if(fs)n.style.fontSize=fs[1]+'px';
   if(align)n.style.textAlign=align[1];
   parent.append(n);node.childNodes.forEach(c=>add(n,c))
@@ -182,9 +182,9 @@ $('#closeSide').onclick=()=>side.hidden=true;
 $('#saveTemplate').onclick=savePersonal;
 side.hidden=true;render();
 
-// SmartEditor drops HTML list markers and <s> on external paste.
-function transferFormatting(out){
- for(const list of [...out.querySelectorAll('ol,ul')].reverse()){
+// Legacy copy uses literal markers for destinations without list support.
+function transferFormatting(out,preserveBlocks){
+ if(!preserveBlocks)for(const list of [...out.querySelectorAll('ol,ul')].reverse()){
   let index=0;
   for(const item of list.children){
    if(item.tagName!=='LI')continue;
@@ -202,9 +202,9 @@ function transferFormatting(out){
   strike.append(...n.childNodes);n.replaceWith(strike)
  }
 }
-function exportHtml(editor=body){
+function exportHtml(editor=body,preserveBlocks=false){
  const out=el('div');out.innerHTML=clean(editor.innerHTML);
- transferFormatting(out);
+ transferFormatting(out,preserveBlocks);
  out.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h=>{
   const p=el('p'),span=el('span'),bold=el('b');
   p.style.cssText=h.style.cssText;span.style.fontSize=h.style.fontSize||(h.tagName==='H2'?'24px':'19px');span.style.fontFamily=h.style.fontFamily;span.style.color=h.style.color;
@@ -219,7 +219,7 @@ function exportHtml(editor=body){
   delete img.dataset.upload;
   if(img.parentElement.matches('p,div:not([data-slot],[data-photos])')&&img.parentElement!==out&&img.parentElement.childNodes.length===1)img.parentElement.replaceWith(img)
  }
- componentHTML(out);layoutExport(out);return out.innerHTML
+ componentHTML(out,preserveBlocks);layoutExport(out);return out.innerHTML
 }
 async function copyContent(heading=false){
  const html=heading?null:exportHtml(),plain=heading?title.value:body.innerText;
@@ -256,10 +256,30 @@ body.addEventListener('copy',e=>{
  if(body.querySelector(localImage)){setTimeout(()=>privatePhotos(exportHtml()),0);return}
  e.clipboardData.setData('text/html',exportHtml());e.clipboardData.setData('text/plain',body.innerText)
 });
-$('#copy').onclick=()=>copyContent();$('#copyTitle').onclick=()=>copyContent(true);
+const oneCopy=el('button','본문 한 번에 복사');
+oneCopy.id='oneCopy';oneCopy.className='green';
+oneCopy.title='제목 제외 · 목록과 인용구를 편집 가능한 형식으로 복사';
+$('#copy').before(oneCopy);
+let lastCopyMode=true;
+oneCopy.onclick=async()=>{
+ if(!body.textContent.trim()&&!body.querySelector('img,hr,table,[data-art]'))return notify('복사할 본문이 없습니다');
+ const html=exportHtml(body,true);
+ const checks=[];
+ if(body.querySelector(localImage))checks.push('PC 사진 누락 시 전체 복사에서 사진 연결');
+ else if(body.querySelector('img,[data-art]'))checks.push('사진 표시');
+ if(body.querySelector('[data-photos]'))checks.push('사진 묶음은 표로 변환');
+ if(body.querySelector('blockquote[data-variant],hr[data-variant]'))checks.push('인용구·구분선 모양');
+ if(body.querySelector('pre'))checks.push('코드는 일반 문단으로 변환');
+ const message='본문 복사 완료 · 네이버 본문에 Ctrl+V'+(checks.length?' · 확인할 항목 '+checks.join(', '):'');
+ if(await writeClipboard(html,body.innerText,message))lastCopyMode=true
+};
+$('#copy').onclick=()=>{lastCopyMode=false;return copyContent()};$('#copyTitle').onclick=()=>copyContent(true);
 function markdown(){
  modal('AI 원고 가져오기');
  panel.append(el('p','첫 줄의 # 제목과 본문을 붙여넣으세요. ## 소제목, **강조**, > 인용, 목록, 링크, 표를 지원합니다.'));
+ const help=el('details');
+ help.append(el('summary','문단별 서식 예시'),el('p','@style align=center size=24 color=#007766 line=200 | **가운데 제목**'));
+ panel.append(help);
  const input=el('textarea');input.placeholder='# 글 제목\n## 소제목\n첫 문단';panel.append(input);input.focus();
  btn(panel,'원고 넣기',()=>{
   const {title:head,html}=parseDraft(input.value);
@@ -302,11 +322,11 @@ function check(){
  panel.append(el('h3','네이버에서 마무리할 항목'),el('p','웹 사진은 본문과 함께, PC 사진은 개별 복사하세요. 코드, 수식, 장소, 동영상, 파일, 스티커, 일정, MYBOX, 상품, 클립은 네이버 전용 도구로 완성하세요. 글꼴과 줄 간격은 달라질 수 있습니다.'));
  btn(panel,'블로그 주소 설정',()=>{
   const id=prompt('내 네이버 블로그 ID');if(!/^[a-zA-Z0-9_-]+$/.test(id||''))return;
-  localStorage.setItem('writing-blog',id);setLink();dialog.close()
+  localStorage.setItem('one-write-blog',id);setLink();dialog.close()
  })
 }
 function setLink(){
- const id=localStorage.getItem('writing-blog');if(id)$('#naver').href='https://blog.naver.com/'+encodeURIComponent(id)+'?Redirect=Write&'
+ const id=localStorage.getItem('one-write-blog');if(id)$('#naver').href='https://blog.naver.com/'+encodeURIComponent(id)+'?Redirect=Write&'
 }
 try{setLink()}catch{}
 const icons=[
@@ -329,7 +349,7 @@ const icons=[
  ...communityTools.map(tool=>[tool.name,tool.icon,tool.run]),
  ['내 도구','M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',personalTools],
  ['원본 양식','M3 3h13v14H3z M8 21h13V8 M6 7h7 M6 11h5',()=>nativeEditor()],
- ['결과 비교','M2 4h8v16H2z M14 4h8v16h-8z M5 12l2 2 10-9',()=>comparePaste()],
+ ['결과 비교','M2 4h8v16H2z M14 4h8v16h-8z M5 12l2 2 10-9',()=>comparePaste(exportHtml(body,lastCopyMode))],
  ['라이브러리','M2 6h20v15H2z M5 3h14 M8 10h8',library],
  ['템플릿','M2 3h20v18H2z M2 9h20M14 9v12',()=>{side.hidden=!side.hidden;if(!side.hidden)$('#search').focus()}]
 ];
@@ -348,7 +368,7 @@ $('#size').onchange=e=>{
  for(const n of body.querySelectorAll('font[size="7"]')){n.removeAttribute('size');n.style.fontSize=e.target.value+'px'}
  save()
 };
-for(const [name,label,hint] of [['bold','𝐁','굵게'],['italic','𝐼','기울임'],['underline','U̲','밑줄'],['strikeThrough','S̶','취소선'],['foreColor','A','글자색'],['hiliteColor','T','배경색'],['justifyLeft','≡','왼쪽 정렬'],['justifyCenter','≣','가운데 정렬'],['justifyRight','⇥','오른쪽 정렬'],['insertUnorderedList','•≡','글머리 목록'],['insertOrderedList','1.','번호 목록'],['superscript','x²','위첨자'],['subscript','x₂','아래첨자'],['removeFormat','T×','서식 지우기'],['undo','↶','실행 취소'],['redo','↷','다시 실행']]){
+for(const [name,label,hint] of [['bold','𝐁','굵게'],['italic','𝐼','기울임'],['underline','U̲','밑줄'],['strikeThrough','S̶','취소선'],['foreColor','A','글자색'],['hiliteColor','T','배경색'],['justifyLeft','≡','왼쪽 정렬'],['justifyCenter','≣','가운데 정렬'],['justifyRight','⇥','오른쪽 정렬'],['justifyFull','☰','양끝 정렬'],['insertUnorderedList','•≡','글머리 목록'],['insertOrderedList','1.','번호 목록'],['superscript','x²','위첨자'],['subscript','x₂','아래첨자'],['removeFormat','T×','서식 지우기'],['undo','↶','실행 취소'],['redo','↷','다시 실행']]){
  if(name.endsWith('Color')){
   const l=el('label',label),input=el('input');input.type='color';input.setAttribute('aria-label',hint);input.value=name==='foreColor'?'#222222':'#fff19c';l.title=hint;
   input.onchange=()=>command(name,input.value);l.append(input);tools.append(l)

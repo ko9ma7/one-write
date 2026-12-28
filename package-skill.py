@@ -5,7 +5,8 @@ import re
 import subprocess
 
 root = Path(__file__).resolve().parent
-name = 'blog-writing-studio'
+name = 'one-write'
+source = 'blog-writing-studio'
 files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')
 index = (root/'index.html').read_text(encoding='utf-8')
 runtime = ['index.html', *re.findall(r'(?:src|href)="([\w-]+\.(?:js|css))', index)]
@@ -15,8 +16,8 @@ target.parent.mkdir(exist_ok=True)
 with ZipFile(target, 'w', ZIP_DEFLATED) as archive:
     archive.write(root/'LICENSE', name+'/LICENSE')
     for f in files:
-        if re.fullmatch(name + r'/(SKILL.md|scripts/[\w-]+\.c?js|references/[\w-]+\.md)', f):
-            archive.write(root/f, f)
+        if re.fullmatch(source + r'/(SKILL\.md|scripts/[\w-]+\.c?js|references/[\w-]+\.md)', f):
+            archive.write(root/f, name + f[len(source):])
     for f in sorted(set(runtime)):
         assert f in files, f
         archive.write(root/f, name+'/scripts/editor/'+f)

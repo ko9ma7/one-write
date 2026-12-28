@@ -14,6 +14,7 @@ const warnings=[];
 if(!title.trim()||(!text&&!images))warnings.push('제목 또는 본문 누락');
 if(expected!=null&&Number(expected)!==images)warnings.push('사진 수 불일치');
 if(fields.length)warnings.push('대괄호 문구 검토');
+if(/<p>@style\s/.test(html))warnings.push('변환되지 않은 @style 문단 확인');
 if(slots)warnings.push('교체하지 않은 예시 또는 빈 사진 칸');
 if(/embed\.invalid|photo:\d+|<script\b|\sonerror\s*=/i.test(html))warnings.push('미변환 사진 또는 위험한 태그 확인');
 if(count(/<pre\b/gi))warnings.push('네이버 코드 도구에서 서식 확인');

@@ -54,7 +54,7 @@ function samplePhoto(slot){
  if(!original)return '';
  const wide=!!slot.closest('[data-photos="1"]');
  const match=[...t.content.querySelectorAll('[data-art="'+key+'"]')].find(n=>!!n.closest('[data-photos="1"]')===wide)||original;
- return 'https://ko9ma7.github.io/blog-writing-studio/samples/'+key+(match.closest('[data-photos="1"]')?'-wide':'')+'.jpg'
+ return 'https://ko9ma7.github.io/one-write/samples/'+key+(match.closest('[data-photos="1"]')?'-wide':'')+'.jpg'
 }
 // The receiving editor may read the HTML width attribute before applying CSS.
 function fitSlotPhoto(img,slot){

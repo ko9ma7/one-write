@@ -87,7 +87,7 @@ function portable(tpl,editing=false){
   }
  }
  out.innerHTML=clean(out.innerHTML);
- if(!editing){transferFormatting(out);layoutExport(out)}
+ if(!editing){transferFormatting(out,true);layoutExport(out)}
  return out.innerHTML
 }
 function pasteBox(label,accept){
@@ -171,6 +171,25 @@ function nativeEditor(){
   const input=el('input');input.value=n.data;input.oninput=()=>n.data=input.value;
   label.append(input);fields.append(label)
  });
+ if(runs.length){
+  const batch=el('details'),source=el('textarea'),feedback=el('p');
+  feedback.role='status';
+  source.className='pastebox';source.setAttribute('aria-label','양식 문구 JSON');
+  const refresh=()=>source.value=JSON.stringify(runs.map(n=>n.data),null,2);
+  batch.append(el('summary','AI로 문구 일괄 교체'),el('p','문구 수와 순서를 유지한 JSON 문자열 배열을 넣으세요. 링크 목적지와 사진은 바뀌지 않습니다.'),source);
+  batch.ontoggle=()=>{if(batch.open)refresh()};
+  btn(batch,'문구 교체',()=>{
+   let values;
+   try{values=JSON.parse(source.value)}catch{}
+   if(!Array.isArray(values)||values.length!==runs.length||values.some(v=>typeof v!=='string'||!v.trim()||/[\r\n]/.test(v))){
+    feedback.textContent='한 줄 문구 '+runs.length+'개가 필요합니다. 변경하지 않았습니다.';return
+   }
+   const inputs=fields.querySelectorAll('input');
+   runs.forEach((n,i)=>inputs[i].value=n.data=values[i]);
+   feedback.textContent=values.length+'개 문구를 바꿨습니다. 호환 복사 전에 내용을 확인하세요.'
+  });
+  batch.append(feedback);fields.before(batch)
+ }
  const keyboard=el('textarea');keyboard.className='pastebox';keyboard.readOnly=true;
  keyboard.value='키보드 복사 · 여기를 클릭한 뒤 Ctrl+A, Ctrl+C';keyboard.onclick=()=>keyboard.select();
  keyboard.oncopy=e=>{

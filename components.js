@@ -11,10 +11,10 @@ function restoreComponent(node,source){
  if(node.tagName==='CITE')node.contentEditable='false';
  if(node.matches('span')&&source.dataset.caption==='photo')node.dataset.caption='photo'
 }
-function componentHTML(out){
+function componentHTML(out,preserveBlocks=false){
  for(const q of out.querySelectorAll('blockquote')){
   const kind=q.dataset.variant;
-  if(kind&&kind!=='marks'){
+  if(!preserveBlocks&&kind&&kind!=='marks'){
    const box=el('div');
    const deco={line:'border-left:4px solid #999;padding:4px 20px',bubble:'padding:20px;background-color:#f4f5f6',under:'border-bottom:1px solid #777;padding:14px',box:'border:1px solid #aaa;padding:18px',corner:'border-top:1px solid #aaa;border-bottom:1px solid #aaa;padding:18px'};
    box.style.cssText='margin:30px auto;text-align:center;font-size:19px;'+deco[kind];

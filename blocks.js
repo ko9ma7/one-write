@@ -63,7 +63,7 @@ function setupFormatTools(){
   b.innerHTML='<svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" d="M2 3h14 M'+x+' 7h8 M2 11h14 M'+x+' 15h8"/></svg>'
  }
  const spacing=el('select');spacing.title='줄 간격';spacing.setAttribute('aria-label',spacing.title);
- for(const n of [1,1.3,1.5,1.6,1.8,2,2.5,3])spacing.add(new Option(Math.round(n*100)+'%',n,false,n===1.8));
+ for(const n of [1,1.3,1.5,1.6,1.7,1.8,1.9,2,2.1,2.5,3])spacing.add(new Option(Math.round(n*100)+'%',n,false,n===1.8));
  spacing.onchange=()=>{
   focusBody();
   let r=getSelection().getRangeAt(0);
@@ -71,5 +71,5 @@ function setupFormatTools(){
   if(!blocks.length){command('formatBlock','p');r=getSelection().getRangeAt(0);blocks=[...body.querySelectorAll('p')].filter(n=>r.intersectsNode(n))}
   blocks.forEach(n=>n.style.lineHeight=spacing.value);save()
  };
- document.querySelector('[data-command="justifyRight"]').after(spacing)
+ document.querySelector('[data-command="justifyFull"]').after(spacing)
 }

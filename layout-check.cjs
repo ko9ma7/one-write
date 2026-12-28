@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
   });
   assert.equal(exported.length,await slots.count());
   for(const src of exported){
-   assert.match(src,/^https:\/\/ko9ma7\.github\.io\/blog-writing-studio\/samples\/[\d-]+(?:-wide)?\.jpg$/);
+   assert.match(src,/^https:\/\/ko9ma7\.github\.io\/one-write\/samples\/[\d-]+(?:-wide)?\.jpg$/);
    assert.ok(require('node:fs').existsSync('samples/'+src.split('/').pop()))
   }
   assert.ok(await page.locator('#body').evaluate(n=>n.scrollWidth<=n.clientWidth+1));

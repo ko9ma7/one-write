@@ -9,7 +9,7 @@
 3. 사진 목록을 확인한 뒤 **공개 업로드 및 전체 복사**를 누르세요. 복사 완료 후 네이버 본문에서 Ctrl+V를 누릅니다. 다음 글부터는 원고 위에 계정과 장수가 표시된 공개 업로드 버튼으로 한 번에 처리합니다. 설정 변경은 전체 복사 → PC 사진 공개 업로드 후 전체 복사에서 가능합니다.
 4. 업로드 사진은 공개되고 사용량에 반영됩니다. 원고 파일은 PC 사진과 주소를 함께 보관합니다. 연결된 사진은 전체 복사할 때 재사용합니다. 사진을 수정하면 다시 업로드해야 합니다. 네이버에서 사진을 확인하고 외부 주소가 필요한 동안 원본을 삭제하지 마세요. 비공개 사진은 사진별 복사를 사용하세요.
 
-[작업실 열기](https://ko9ma7.github.io/blog-writing-studio/?v=19) · [스킬 설치](INSTALL.md) · [사용 허가](LICENSE)
+[작업실 열기](https://ko9ma7.github.io/one-write/?v=19) · [스킬 설치](INSTALL.md) · [사용 허가](LICENSE)
 
 ## 창을 닫고 나중에 이어 쓰기
 
@@ -66,7 +66,7 @@
 
    PowerShell에서 $env:ALL_TEMPLATES='1'로 browser-check.cjs를 실행하면 전체·부분 양식을 각각 대조합니다. $env:DENY_CLIP='1'은 클립보드 거부 시 대체 동작을 시험합니다. 두 설정은 별도 실행합니다.
 
-5. 배포 파일만 Git에 추가합니다. python package-skill.py로 outputs/blog-writing-studio.zip을 만들고 압축을 풀어 실제 원고를 생성합니다. GitHub Release에 ZIP과 SHA-256을 함께 올립니다. 개인 원고, 제안 원본, 메일, 인증 정보, 백업과 테스트 출력은 커밋하지 않습니다.
+5. 배포 파일만 Git에 추가합니다. python package-skill.py로 outputs/one-write.zip을 만들고 압축을 풀어 실제 원고를 생성합니다. GitHub Release에 ZIP과 SHA-256을 함께 올립니다. 개인 원고, 제안 원본, 메일, 인증 정보, 백업과 테스트 출력은 커밋하지 않습니다.
 
 ## 제작자 표기
 

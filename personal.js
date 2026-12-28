@@ -53,7 +53,7 @@ function credits(){
  modal('글 작업실 · 제작자 및 사용 안내');
  panel.append(el('h3','만든이  KO9MA LAB (ko9ma7)'),el('p','자유롭게 사용·수정·재배포할 수 있습니다. 수정하거나 공유할 때 원제작자 크레딧을 지우지 말아 주세요. 이 요청은 사용 허가의 조건이 아닙니다. 작성한 글에는 크레딧이 들어가지 않습니다.'),el('p','네이버 공식 서비스가 아닙니다. 개인 설정은 현재 브라우저에 저장됩니다. 기기를 바꾸기 전에 내 글에서 전체 백업을 받으세요.'),el('p','공용 추가 제안 · ko9ma7@naver.com'));
  btn(panel,'기능 제안하기',()=>proposal());
- const guide=el('a','사용·설치·확장 설명서 ↗');guide.href='https://github.com/ko9ma7/blog-writing-studio/blob/main/GUIDE.md';guide.target='_blank';guide.rel='noopener noreferrer';panel.append(guide)
+ const guide=el('a','사용·설치·확장 설명서 ↗');guide.href='https://github.com/ko9ma7/one-write/blob/main/GUIDE.md';guide.target='_blank';guide.rel='noopener noreferrer';panel.append(guide)
 }
 function savePersonal(){
  const selection=range&&!range.collapsed&&body.contains(range.commonAncestorContainer);

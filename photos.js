@@ -74,7 +74,7 @@ function photoFallback(row,img,index){
  });
  row.after(warning);warning.scrollIntoView({block:'nearest'})
 }
-const hostingKey='writing-studio-cloudinary';
+const hostingKey='one-write-cloudinary';
 function hosting(){
  try{return JSON.parse(localStorage.getItem(hostingKey))||{}}catch{return {}}
 }

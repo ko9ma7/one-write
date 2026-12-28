@@ -4,7 +4,7 @@ const workspace=new URLSearchParams(location.search).get('studio');
 const vaultKey=document.querySelector('#embedded-draft')?.dataset.key||(['demo','assistant','original'].includes(workspace)?workspace:'workspace');
 let db,version=0,ready=false,pending=0,scheduled=0,blocked=false;
 const openVault=()=>new Promise((resolve,reject)=>{
- const request=indexedDB.open('writing-studio',1);
+ const request=indexedDB.open('one-write',1);
  request.onupgradeneeded=()=>request.result.createObjectStore('workspaces');
  request.onerror=()=>reject(request.error);
  request.onsuccess=()=>resolve(request.result)
@@ -172,7 +172,7 @@ function drawShelf(){
  btn(panel,'원고 열기',()=>$('#importPost').click());
  btn(panel,'전체 백업',backup);btn(panel,'백업 가져오기',()=>$('#restore').click());
  const guide=el('a','AI 작성 스킬 설치 안내');
- guide.href='https://github.com/ko9ma7/blog-writing-studio/blob/main/INSTALL.md';
+ guide.href='https://github.com/ko9ma7/one-write/blob/main/INSTALL.md';
  guide.target='_blank';guide.rel='noopener noreferrer';panel.append(guide);
  const search=el('input');search.placeholder='제목으로 찾기';search.setAttribute('aria-label',search.placeholder);
  const rows=el('section');panel.append(search,rows);

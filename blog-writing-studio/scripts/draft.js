@@ -8,6 +8,21 @@ function parseDraft(source){
    if(photo&&/^https:\/\//.test(photo[2]))return '<img referrerpolicy="no-referrer" src="'+esc(photo[2])+'" alt="'+esc(photo[1])+'">';
    return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"]+)\)/g,'<a href="$2">$1</a>')
   };
+  function styledParagraph(line){
+   const parts=line.match(/^@style (.+?) \| (.+)$/);
+   if(!parts)return '';
+   const block=[],text=[];
+   for(const token of parts[1].split(/\s+/)){
+    const value=token.slice(token.indexOf('=')+1);
+    if(/^align=(left|center|right|justify)$/.test(token))block.push('text-align:'+value);
+    else if(/^line=(1[5-9]0|2[01]0)$/.test(token))block.push('line-height:'+Number(value)/100);
+    else if(/^size=(11|13|15|16|19|24|28|30|34|38)$/.test(token))text.push('font-size:'+value+'px');
+    else if(/^(color|bg)=#[0-9a-fA-F]{6}$/.test(token))text.push((token.startsWith('bg=')?'background-color:':'color:')+value);
+    else return '';
+   }
+   const body=inline(parts[2]);
+   return '<p'+(block.length?' style="'+block.join(';')+'"':'')+'>'+(text.length?'<span style="'+text.join(';')+'">'+body+'</span>':body)+'</p>'
+  }
   let html='',group='',code=false;
   for(const line of lines){
    const type=/^[-*] /.test(line)?'ul':/^\d+\. /.test(line)?'ol':/^\|.*\|$/.test(line)?'table':'';
@@ -15,6 +30,10 @@ function parseDraft(source){
    if(line.startsWith('```')){html+=code?'</pre>':'<pre>';code=!code;continue}
    if(code){html+=esc(line)+'\n';continue}
    if(!line.trim())continue;
+   if(line.startsWith('@style ')){
+    const styled=styledParagraph(line);
+    if(styled){html+=styled;continue}
+   }
    if(type==='table'){
     if(!/^\|[\s|:-]+\|$/.test(line))html+='<tr>'+line.slice(1,-1).split('|').map(v=>'<td>'+inline(v.trim())+'</td>').join('')+'</tr>';continue
    }
