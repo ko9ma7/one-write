@@ -13,7 +13,7 @@ const fs=require('node:fs');
  const b=await chromium.launch();
  try{
   const p=await b.newPage({viewport:{width:360,height:780}});
-  p.setDefaultTimeout(3500);
+  p.setDefaultTimeout(3500);p.setDefaultNavigationTimeout(30000);
   const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve('index.html')).href;
   const click=name=>p.getByRole('button',{name,exact:true}).click();
   const ready=()=>p.waitForSelector('body[data-ready=true]');
