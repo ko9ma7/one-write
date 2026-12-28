@@ -4,7 +4,8 @@ const templates=require(fs.existsSync(path.join(__dirname,'editor/layouts.js'))?
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const slot=name=>'<div data-slot="'+escape(name)+'"></div>';
 const row=(...names)=>'<div data-photos="'+names.length+'">'+names.map(slot).join('')+'</div>';
-const all=templates(row,slot);
+const collection=require(fs.existsSync(path.join(__dirname,'editor/collection.js'))?'./editor/collection.js':'../../collection.js');
+const all=[...templates(row,slot),...collection];
 function spec(t){
  const fields=Object.fromEntries([...new Set((t.title+t.html).match(/\[[^\]\n]+\]/g)||[])].map(k=>[k.slice(1,-1),'']));
  return {format:'writing-layout/1',name:t.name,title:t.title,fields,slots:Array.from(t.html.matchAll(/data-slot="([^"]+)"/g),m=>m[1])}
@@ -32,7 +33,8 @@ function fill(data,photos){
    if(!type)throw Error('지원하지 않는 사진 형식입니다');
    image='<img alt="'+name+'" src="data:image/'+type+';base64,'+fs.readFileSync(file).toString('base64')+'">'
   }
-  return '<div data-slot="'+name+'" data-art="'+index+'-'+pos%3+'">'+image+'</div>'
+  const art=collection.includes(t)?'':' data-art="'+index+'-'+pos%3+'"';
+  return '<div data-slot="'+name+'"'+art+'>'+image+'</div>'
  }),true);
  return {format:'writing-studio/1',title:replace(data.title||t.title,false),html}
 }

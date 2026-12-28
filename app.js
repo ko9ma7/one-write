@@ -16,7 +16,7 @@ function modal(label){
 $('#close').onclick=()=>dialog.close();
 function clean(html){
  const tmp=el('template');tmp.innerHTML=html;
- const out=el('div');
+ const out=tmp.content.ownerDocument.createElement('div');
  function add(parent,node){
   if(node.nodeType===3){
    if(/^\s*\n\s*$/.test(node.data)&&node.parentNode===tmp.content&&node.previousSibling?.matches?.('p,h2,h3,blockquote,table,ul,ol,hr,div,pre'))return;
@@ -33,7 +33,7 @@ function clean(html){
   if(!/^(p|div|h[1-6]|br|hr|b|strong|i|em|u|s|strike|sub|sup|span|font|cite|blockquote|ul|ol|li|table|tbody|thead|tr|th|td|a|img|pre|code|mark)$/.test(tag)){
    node.childNodes.forEach(c=>add(parent,c));return
   }
-  const n=el(tag==='font'?'span':tag);
+  const n=tmp.content.ownerDocument.createElement(tag==='font'?'span':tag);
   restoreComponent(n,node);layoutAttrs(n,node);if(tag==='a'){
    const url=node.getAttribute('href')||node.dataset.href;
    if(web(url))n.href=url;
@@ -130,7 +130,7 @@ function archive(){
 $('#restore').onchange=async e=>{
  try{
   const data=JSON.parse(await e.target.files[0].text());
-  const safe=d=>{if(typeof d.html!=='string')throw Error();return {pinned:d.pinned===true,title:String(d.title||''),name:String(d.name||'저장한 양식'),html:clean(d.html)}};
+  const safe=d=>{if(typeof d.html!=='string')throw Error();return {pinned:d.pinned===true,category:String(d.category||'').slice(0,50),title:String(d.title||''),name:String(d.name||'저장한 양식'),html:clean(d.html)}};
   const active=safe(data.active),docs=data.drafts.map(safe),mine=data.mine.map(safe);
   const originals=(data.originals||[]).map(t=>{parseSource(t.html);return {name:String(t.name),html:String(t.html),plain:String(t.plain)}});if(!archive())return;state.originals=[...originals,...(state.originals||[])];
   state.tools=savedTools([...state.tools,...savedTools(data.tools)]);state.drafts.unshift(...docs);state.mine.unshift(...mine);drawShortcuts();load(active);render();dialog.close()
@@ -142,10 +142,37 @@ function paper(html){
 $('#preview').onclick=()=>{
  modal(title.value||'미리보기');const b=btn(panel,'모바일 폭 전환',()=>n.classList.toggle('mobile'));const n=paper(body.innerHTML);b.focus()
 };
+function fillControls(t){
+ const box=el('template');box.innerHTML=clean(t.html);
+ const keys=[...new Set(((t.title||'')+' '+box.content.textContent).match(/\[[^\]\n]{1,160}\]/g)||[])];
+ if(!keys.length)return;
+ const form=el('details'),summary=el('summary','빈칸 채워 새 글 쓰기 · '+keys.length+'종');
+ form.className='fillForm';form.append(summary);
+ const inputs=new Map();
+ for(const k of keys){
+  const label=el('label',k.slice(1,-1)),input=el('input');
+  input.placeholder='비워 두면 원래 표시 유지';inputs.set(k,input);
+  label.append(input);form.append(label)
+ }
+ btn(form,'입력한 내용으로 새 글 열기',()=>{
+  const replace=text=>text.replace(/\[[^\]\n]{1,160}\]/g,k=>inputs.get(k)?.value.trim()||k);
+  if(!archive())return;
+  const walker=document.createTreeWalker(box.content,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode())walker.currentNode.data=replace(walker.currentNode.data);
+  load({title:replace(t.title||''),html:box.innerHTML});dialog.close();side.hidden=true
+ }).className='green';
+ panel.append(form)
+}
 function render(){
  const list=$('#list');list.replaceChildren();
  const mine=tab==='내 템플릿';
- const items=(mine?state.mine:tab==='추천'?designs.filter(t=>t.kind==='추천'):tab==='전체'?templates.filter(t=>['추천','전체'].includes(t.kind)):[...designs,...templates].filter(t=>['부분','기본 부분'].includes(t.kind))).filter(t=>(t.name+' '+(t.category||'')).includes($('#search').value.trim()));
+ const pack=tab==='개인팩';
+ const items=(mine?state.mine:pack?collection:tab==='추천'?designs.filter(t=>t.kind==='추천'):tab==='전체'?templates.filter(t=>['추천','전체'].includes(t.kind)):[...designs,...templates].filter(t=>['부분','기본 부분'].includes(t.kind))).filter(t=>(t.name+' '+(t.category||'')).includes($('#search').value.trim()));
+ $('#packActions').hidden=!pack;
+ $('#saveTemplate').hidden=pack;
+ $('#packAdd').disabled=!items.length;
+ $('#packAdd').textContent='선택해서 추가 · '+items.length+'종';
+ $('#packAdd').onclick=()=>importCollection(items);
  list.append(el('small','총 '+items.length+'개'));
  if(tab==='추천')list.append(el('small','선택하면 새 글로 열립니다'));
  for(const b of $('#tabs').children)b.classList.toggle('on',b.textContent===tab);
@@ -161,10 +188,12 @@ function render(){
    btn(panel,'커서에 삽입',()=>insert(clean(t.html))).className='green';
    btn(panel,'새 글로 열기',()=>{if(archive()){load(t);dialog.close();if(innerWidth<=900)side.hidden=true}});
    if(mine)templateControls(t);
+   else btn(panel,'내 템플릿에 담기',()=>importCollection([t]));
+   if(pack||mine)fillControls(t);
    const preview=paper(t.html);
    if(!preview.querySelector('img[src^="data:"]')){
     const actions=el('div');panel.insertBefore(actions,preview);
-    btn(actions,'양식 복사',()=>writeClipboard(exportHtml(preview),preview.innerText,'양식을 복사했습니다'));
+    btn(actions,'양식 복사',()=>writeClipboard(exportHtml(preview,true),preview.innerText,'양식을 복사했습니다'));
     if(!mine&&!visual&&location.protocol==='https:')btn(actions,'사진 포함 예시',()=>{
      if(preview.querySelector('img'))return;
      const first=preview.querySelector('blockquote,h2,p');
@@ -173,11 +202,20 @@ function render(){
     })
    }
   });
-  if(designs.includes(t))renderCards(b,t);else b.prepend(templateThumb(t.html))
+  if(designs.includes(t))renderCards(b,t);
+  else if(pack){
+   const meta=el('span'),label=el('small',t.category),count=(t.html.match(/data-slot=/g)||[]).length;
+   meta.append(label,el('strong',t.name),el('small',count?'사진 '+count+'칸':'글 중심'));
+   const cover=templateThumb(t.html);
+   const accent=t.html.match(/#[0-9a-f]{6}/i)?.[0]||'#04765b';
+   cover.style.borderLeft='4px solid '+accent;
+   b.replaceChildren(cover,meta)
+  }else b.prepend(templateThumb(t.html))
  })
 }
 for(const b of $('#tabs').children)b.onclick=()=>{tab=b.textContent;$('#search').value='';render()};
 $('#search').oninput=render;
+$('#packImport').onclick=()=>$('#personalFile').click();
 $('#closeSide').onclick=()=>side.hidden=true;
 $('#saveTemplate').onclick=savePersonal;
 side.hidden=true;render();
@@ -268,7 +306,7 @@ oneCopy.onclick=async()=>{
  if(body.querySelector(localImage))checks.push('PC 사진 누락 시 전체 복사에서 사진 연결');
  else if(body.querySelector('img,[data-art]'))checks.push('사진 표시');
  if(body.querySelector('[data-photos]'))checks.push('사진 묶음은 표로 변환');
- if(body.querySelector('blockquote[data-variant],hr[data-variant]'))checks.push('인용구·구분선 모양');
+ if(body.querySelector('blockquote[data-variant],hr[data-variant]'))checks.push('점검에서 인용구·구분선 번호 확인');
  if(body.querySelector('pre'))checks.push('코드는 일반 문단으로 변환');
  const message='본문 복사 완료 · 네이버 본문에 Ctrl+V'+(checks.length?' · 확인할 항목 '+checks.join(', '):'');
  if(await writeClipboard(html,body.innerText,message))lastCopyMode=true
@@ -309,16 +347,27 @@ function link(){
 function check(){
  modal('붙여넣기 점검');
  panel.append(el('p','제목과 본문을 각각 복사하세요. 일반 붙여넣기(Ctrl+V)를 사용해야 서식이 전달됩니다.'));
- const blanks=[...new Set(body.innerText.match(/\[[^\]\n]+\]/g)||[])];
+ const blanks=[...new Set((title.value+' '+body.innerText).match(/\[[^\]\n]+\]/g)||[])];
  panel.append(el('h3','남은 입력 칸 '+blanks.length+'종'));
  for(const token of blanks){
   btn(panel,token,()=>{
    const value=prompt(token);if(!value)return;
+   title.value=title.value.replaceAll(token,()=>value);
    const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
    while(walker.nextNode())walker.currentNode.data=walker.currentNode.data.replaceAll(token,()=>value);
    save();check()
   })
  }
+ for(const [i,code] of [...body.querySelectorAll('pre')].entries()){
+  btn(panel,'코드 '+(i+1)+' 원문 복사',()=>writeClipboard(null,code.innerText,'네이버 소스코드 도구에 붙여넣으세요'))
+ }
+ const notes=transferNotes();
+ if(notes.length){
+  panel.append(el('h3','인용구와 구분선 모양'),el('p','본문 한 번에 복사는 편집 가능한 기본 요소를 보냅니다. 붙여넣은 뒤 원본 도구에서 아래 순서로 모양을 맞추세요. 전체 복사는 일부 장식을 문자로 바꿉니다.'));
+  for(const note of notes)panel.append(el('p',note))
+ }
+ const local=body.querySelectorAll(localImage).length;
+ if(local)btn(panel,'PC 사진 '+local+'장 연결 또는 나누어 복사',()=>privatePhotos(exportHtml(body,true)));
  panel.append(el('h3','네이버에서 마무리할 항목'),el('p','웹 사진은 본문과 함께, PC 사진은 개별 복사하세요. 코드, 수식, 장소, 동영상, 파일, 스티커, 일정, MYBOX, 상품, 클립은 네이버 전용 도구로 완성하세요. 글꼴과 줄 간격은 달라질 수 있습니다.'));
  btn(panel,'블로그 주소 설정',()=>{
   const id=prompt('내 네이버 블로그 ID');if(!/^[a-zA-Z0-9_-]+$/.test(id||''))return;

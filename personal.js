@@ -27,6 +27,10 @@ function drawShortcuts(){
 function toggleTemplate(t){
  t.pinned=!t.pinned;save();drawShortcuts();dialog.close();$('#insert').scrollLeft=0
 }
+function openMine(){
+ dialog.close();side.hidden=false;
+ [...$('#tabs').children].find(b=>b.textContent==='내 템플릿').click()
+}
 function personalTools(){
  modal('내 도구');
  panel.append(el('p','자주 쓰는 기능을 선택하면 도구 모음 맨 앞에 고정됩니다. 이 브라우저의 현재 작업실에만 저장됩니다.'));
@@ -42,8 +46,10 @@ function personalTools(){
  }
  panel.append(el('h3','내 템플릿'),el('p','자주 쓰는 문단·표·서명을 선택해 저장하면 클릭 한 번으로 다시 넣을 수 있습니다.'));
  btn(panel,'현재 글 또는 선택 영역 저장',savePersonal);
- btn(panel,'내 템플릿 열기',()=>{dialog.close();side.hidden=false;$('#tabs').lastElementChild.click()});
+ btn(panel,'내 템플릿 열기',openMine);
  btn(panel,'양식 파일 가져오기',()=>$('#personalFile').click());
+ btn(panel,'내 템플릿 묶음 받기',exportCollection).disabled=!state.mine.length;
+ panel.append(el('small','묶음 파일에는 저장한 개인 양식의 사진과 링크도 포함됩니다. 다른 작업실에서 양식 파일 가져오기로 열 수 있습니다.'));
  for(const t of state.mine.filter(t=>t.pinned))btn(panel,t.name+' 고정 해제',()=>toggleTemplate(t));
  panel.append(el('h3','공용 기능 제안'),el('p','개인 설정은 자동 공유되지 않습니다. 공용으로 추가하고 싶은 기능이나 양식만 제작자에게 제안하세요.'));
  btn(panel,'기능 제안하기',()=>proposal());
@@ -68,7 +74,7 @@ function savePersonal(){
   const value=name.value.trim();
   if(!value||state.mine.some(t=>t.name===value)){warning.textContent='중복되지 않는 이름을 입력하세요.';name.focus();return}
   state.mine.unshift({name:value,title:selection?'':title.value,html,pinned});
-  save();drawShortcuts();dialog.close();side.hidden=false;$('#tabs').lastElementChild.click();$('#insert').scrollLeft=0
+  save();drawShortcuts();openMine();$('#insert').scrollLeft=0
  }
  btn(panel,'내 템플릿에 저장',()=>commit(false)).className='green';
  btn(panel,'저장하고 도구 모음에 고정',()=>commit(true));
@@ -77,6 +83,69 @@ function savePersonal(){
 function downloadItem(data,name){
  const link=el('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  link.download=name+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function packItem(item){
+ if(typeof item?.name!=='string'||!item.name.trim()||typeof item.html!=='string')throw Error();
+ const html=clean(item.html);
+ if(!html.trim())throw Error();
+ return {name:item.name.trim().slice(0,80),html,title:typeof item.title==='string'?item.title:'',
+  category:typeof item.category==='string'?item.category.trim().slice(0,80):''}
+}
+function exportCollection(){
+ downloadItem({format:'one-write-templates/1',templates:state.mine.map(packItem)},'personal-templates')
+}
+function importCollection(items){
+ if(!Array.isArray(items)||!items.length)return notify('묶음에 양식이 없습니다.');
+ const names=new Set(state.mine.map(t=>t.name));
+ const seen=new Set(state.mine.map(t=>JSON.stringify([t.title||'',clean(t.html)])));
+ const rows=[];
+ for(const item of items){
+  const t=packItem(item),key=JSON.stringify([t.title,t.html]);
+  if(seen.has(key))continue;
+  seen.add(key);
+  const base=t.name;
+  for(let i=2;names.has(t.name);i++){
+   const suffix=' ('+i+')';t.name=base.slice(0,80-suffix.length)+suffix
+  }
+  names.add(t.name);
+  rows.push({t,renamed:t.name!==base})
+ }
+ modal('내 템플릿에 추가');
+ panel.append(el('p','전체 '+items.length+'개 중 중복 '+(items.length-rows.length)+'개 제외 · 기존 양식은 유지됩니다.'));
+ if(!rows.length){btn(panel,'내 템플릿 열기',openMine);return}
+ const list=el('div'),count=el('span');
+ count.role='status';list.style.cssText='max-height:42dvh;overflow:auto';
+ function choice(parent,name){
+  const label=el('label'),box=el('input');box.type='checkbox';box.checked=true;
+  box.style.cssText='width:18px;height:18px;flex:none;accent-color:var(--green,#067957)';
+  label.style.cssText='display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere';
+  label.append(box,el('span',name));parent.append(label);return box
+ }
+ const all=choice(panel,'전체 선택');
+ for(const row of rows){
+  const {category,name,html}=row.t;
+  row.box=choice(list,name);
+  const tmp=el('template');tmp.innerHTML=html;
+  const brief=tmp.content.textContent.trim().replace(/\s+/g,' ').slice(0,72);
+  const info=el('small',[category,row.renamed?'이름 중복으로 변경':'',brief].filter(Boolean).join(' · '));
+  info.style.cssText='display:block;color:#53625f;margin:3px 0 6px';
+  row.box.nextElementSibling.append(info)
+ }
+ panel.append(list,el('p','양식을 열면 외부 사진 주소에 접속할 수 있습니다.'));
+ const add=btn(panel,'선택한 양식 추가',()=>{
+  if(blocked||failed)return notify('저장 상태를 확인하고 다시 시도하세요.');
+  const selected=rows.filter(r=>r.box.checked).map(r=>r.t);
+  state.mine=selected.concat(state.mine);
+  save();drawShortcuts();openMine();notify('내 템플릿에 '+selected.length+'개를 추가했습니다.')
+ });
+ add.className='green';btn(panel,'취소',()=>dialog.close());panel.append(count);
+ const update=()=>{
+  const n=rows.filter(r=>r.box.checked).length;
+  all.checked=n===rows.length;all.indeterminate=n>0&&!all.checked;add.disabled=!n;
+  count.textContent=n+'개 선택'
+ };
+ all.onchange=()=>{for(const {box} of rows)box.checked=all.checked;update()};
+ list.onchange=update;update()
 }
 function templateControls(t){
  btn(panel,t.pinned?'도구 모음에서 해제':'도구 모음에 고정',()=>toggleTemplate(t));
@@ -124,6 +193,7 @@ function setupPersonal(){
   const input=e.target,file=input.files[0];input.value='';if(!file)return;
   try{
    const item=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+   if(item.format==='one-write-templates/1')return importCollection(item.templates);
    if(!(item.format==='studio-template/1'||(item.format==='studio-proposal/1'&&item.kind==='양식'))||typeof item.name!=='string'||!item.name.trim()||typeof item.html!=='string')throw Error();
    const html=clean(item.html);if(!html.trim())throw Error();
    modal('양식 가져오기');
@@ -132,8 +202,8 @@ function setupPersonal(){
    btn(panel,'내 템플릿에 추가',()=>{
     if(!name.value.trim()||state.mine.some(t=>t.name===name.value.trim())){summary.textContent='중복되지 않는 이름을 입력하세요.';return}
     state.mine.unshift({name:name.value.trim(),title:typeof item.title==='string'?item.title:'',html});
-    save();dialog.close();side.hidden=false;$('#tabs').lastElementChild.click()
+    save();drawShortcuts();openMine()
    })
-  }catch{notify('개인 양식 또는 양식 제안 JSON을 선택하세요.')}
+  }catch{notify('개인 양식, 묶음 또는 양식 제안 JSON을 확인하세요.')}
  }
 }

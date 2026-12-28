@@ -32,6 +32,9 @@ async function startVault(){
   drawShortcuts();
   load(data.active);
   ready=true;render();save();
+  if(new URLSearchParams(location.search).get('templates')==='pack'){
+   side.hidden=false;$('#packTab').click()
+  }
   if(embedded&&!record)storePost();
   if(location.hash.startsWith('#post/')){
    const post=state.drafts.find(d=>d.id===location.hash.slice(6));

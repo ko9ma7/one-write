@@ -62,3 +62,17 @@ article{position:relative}
  #componentBar{gap:0}
  #componentBar button{font-size:12px}
 }
+
+/* Divider options follow the desktop writing menu. */
+:is(#body,.paper) blockquote[data-variant=postit]{background:#fff4c8;color:#534719}
+hr[data-variant=bar]{width:54px;border-top:4px solid #6b757b}
+hr:is([data-variant=notch],[data-variant=diamond]){
+ width:144px;overflow:visible;position:relative;border-top:1px solid #747d80
+}
+hr:is([data-variant=notch],[data-variant=diamond])::after{
+ content:"";position:absolute;left:50%;top:-1px;width:8px;height:8px;transform:translate(-50%,-50%) rotate(45deg);background:white;border:1px solid #747d80
+}
+hr[data-variant=notch]::after{border-top-color:white;border-left-color:white}
+hr[data-variant=dots]{border:0;width:48px;height:8px;background:radial-gradient(circle,#737e82 1.6px,transparent 2px) 0 0/8px 8px}
+hr:is([data-variant=slash],[data-variant=vertical]){border:0;width:18px;height:32px;background:linear-gradient(#70797c,#70797c) center/1px 100% no-repeat}
+hr[data-variant=slash]{background:linear-gradient(135deg,transparent 48%,#70797c 49% 51%,transparent 52%) center/18px 18px no-repeat}

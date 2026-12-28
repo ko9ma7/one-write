@@ -148,3 +148,18 @@ article:has([data-slot]) #title{text-align:center;font-family:"나눔명조",ser
 #panel button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
 #panel p{overflow-wrap:anywhere}
 @media(max-width:600px){footer span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}footer a{white-space:nowrap}#count{flex-shrink:2}}
+
+#tabs button{padding-inline:4px;font-size:12px;flex:none}
+#packTab{color:#067764;font-weight:700}
+#packActions:not([hidden]){display:flex;gap:6px;margin-bottom:10px}
+#packActions button{border:1px solid var(--line);padding:7px;font-size:13px}
+#packAdd{flex:1}
+#packTab.on{background:#eaf6f1}
+aside:has(#packTab.on) #list button{padding:7px;line-height:1.4}
+aside:has(#packTab.on) #list button:hover{border-color:#067764;background:#f6fcf9}
+aside:has(#packTab.on) #list button small:last-child{color:#556467}
+.fillForm{margin-block:12px;border:1px solid var(--line);border-radius:6px;padding:14px;background:#f6faf8}
+.fillForm summary{color:#075f50;cursor:pointer;font-weight:700}
+.fillForm label{display:block;margin-top:14px;font-size:14px;overflow-wrap:anywhere}
+.fillForm input{margin:4px 0;background:white}
+@media(max-width:370px){#tabs button{font-size:11px;padding-inline:3px}}

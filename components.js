@@ -1,9 +1,23 @@
 'use strict';
 const quoteStyles=[
  ['marks','❝','따옴표'],['line','┃','세로선'],['bubble','▱','말풍선'],
- ['under','❞','밑줄'],['box','□','테두리'],['corner','⌜⌟','모서리']
+ ['under','❞','밑줄'],['postit','▣','메모지'],['corner','⌜⌟','모서리'],['box','□','테두리']
 ];
-const lineStyles=[['solid','실선'],['double','겹선'],['dashed','파선'],['dotted','점선'],['short','짧은 선'],['bold','굵은 선']];
+const lineStyles=[['short','짧은 선'],['solid','실선'],['bar','굵은 짧은 선'],['notch','꺾임'],['diamond','마름모'],['dots','여섯 점'],['slash','사선'],['vertical','세로선'],['double','겹선'],['dashed','파선'],['dotted','점선'],['bold','굵은 선']];
+const dividerText={notch:'━━━━ ﹀ ━━━━',diamond:'━━━━ ◇ ━━━━',dots:'· · · · · ·',slash:'╱',vertical:'│'};
+function transferNotes(){
+ const notes=[];
+ let line=0,quote=0;
+ for(const node of body.querySelectorAll('hr,blockquote')){
+  const isLine=node.tagName==='HR',styles=isLine?lineStyles:quoteStyles;
+  const index=styles.findIndex(([key])=>key===(node.dataset.variant||(isLine?'solid':'marks')));
+  const label=isLine?'구분선 '+(++line):'인용구 '+(++quote);
+  if(index<0)continue;
+  const original=index<(isLine?8:6)?'네이버 메뉴 '+(index+1)+'번':'원라이트 추가 스타일';
+  notes.push(label+' · '+styles[index].at(-1)+' → '+original)
+ }
+ return notes
+}
 let component=null;
 function restoreComponent(node,source){
  const choices=node.matches('blockquote')?quoteStyles:node.matches('hr')?lineStyles:[];
@@ -16,7 +30,7 @@ function componentHTML(out,preserveBlocks=false){
   const kind=q.dataset.variant;
   if(!preserveBlocks&&kind&&kind!=='marks'){
    const box=el('div');
-   const deco={line:'border-left:4px solid #999;padding:4px 20px',bubble:'padding:20px;background-color:#f4f5f6',under:'border-bottom:1px solid #777;padding:14px',box:'border:1px solid #aaa;padding:18px',corner:'border-top:1px solid #aaa;border-bottom:1px solid #aaa;padding:18px'};
+   const deco={postit:'padding:20px;background-color:#fff4c8',line:'border-left:4px solid #999;padding:4px 20px',bubble:'padding:20px;background-color:#f4f5f6',under:'border-bottom:1px solid #777;padding:14px',box:'border:1px solid #aaa;padding:18px',corner:'border-top:1px solid #aaa;border-bottom:1px solid #aaa;padding:18px'};
    box.style.cssText='margin:30px auto;text-align:center;font-size:19px;'+deco[kind];
    box.append(...q.childNodes);q.replaceWith(box)
   }
@@ -29,7 +43,11 @@ function componentHTML(out,preserveBlocks=false){
  for(const hr of out.querySelectorAll('hr[data-variant]')){
   const style=hr.dataset.variant;
   hr.style.cssText='border:0;border-top:1px solid #aaa';
-  if(style==='short')hr.style.width='12%';
+  if(!preserveBlocks&&Object.hasOwn(dividerText,style)){
+   const p=el('p',dividerText[style]);p.style.cssText='text-align:center;color:#777';hr.replaceWith(p);continue
+  }
+  if(style==='bar'){hr.style.width='7%';hr.style.borderTopWidth='4px'}
+  else if(style==='short')hr.style.width='12%';
   else if(style==='bold')hr.style.borderTopWidth='4px';
   else{hr.style.borderTopStyle=style;if(style==='double')hr.style.borderTopWidth='4px'}
  }

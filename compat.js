@@ -54,7 +54,11 @@ function portable(tpl,editing=false){
    card.append(el('br'),name,el('p',block.querySelector('.se-oglink-summary')?.textContent||''),el('p',url||''));
    out.append(card);continue
   }
-  if(block.matches('.se-horizontalLine')){out.append(el('hr'));continue}
+  if(block.matches('.se-horizontalLine')){
+   const hr=el('hr'),n=block.className.match(/\bse-l-line([1-7])\b/);
+   if(n||block.classList.contains('se-l-default'))hr.dataset.variant=lineStyles[n?Number(n[1]):0][0];
+   out.append(hr);continue
+  }
   if(block.matches('.se-image,.se-imageStrip')){
    const photos=[...block.querySelectorAll('img.se-image-resource')];
    if(!photos.length)throw Error('원본 사진에 웹 주소가 없습니다. 네이버에서 따로 첨부하세요.');
@@ -81,7 +85,11 @@ function portable(tpl,editing=false){
   if(!chunks.length)throw Error('이 양식에 네이버 전용 요소가 있습니다. 네이버에서 해당 요소를 따로 추가하세요.');
   for(const chunk of chunks){
    let html=clean(chunk.tagName==='TABLE'?chunk.outerHTML:chunk.innerHTML);
-   if(chunk.matches('.se-quote'))html='<blockquote>'+html+'</blockquote>';
+   if(chunk.matches('.se-quote')){
+    const variant=['default','quotation_line','quotation_bubble','quotation_underline','quotation_postit','quotation_corner'].findIndex(key=>block.classList.contains('se-l-'+key));
+    const attr=variant>0?' data-variant="'+quoteStyles[variant][0]+'"':'';
+    html='<blockquote'+attr+'>'+html+'</blockquote>'
+   }
    if(chunk.matches('.se-cite'))html='<p>'+esc(chunk.textContent)+'</p>';
    out.insertAdjacentHTML('beforeend',html)
   }
