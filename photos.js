@@ -144,7 +144,10 @@ function uploadMenu(editor=body,plain=editor.innerText,direct=false){
 function privatePhotos(html,editor=body,plain=editor.innerText){
  const files=[...editor.querySelectorAll(localImage)],parts=splitForPaste(html);
  modal('PC 사진 '+files.length+'장과 본문 옮기기');
- if(parts.length>1)writeClipboard(html,plain,'본문과 Base64 사진 복사 완료 · 네이버에서 사진 확인 필요');
+ if(copySize(html,plain).total>pasteBudget){
+  panel.append(el('p','4.5 MB 초과 · 아직 복사하지 않았습니다.'));
+  btn(panel,'사진 줄이기와 분할 복사',()=>oversizedCopy(html,plain)).className='green'
+ }else if(parts.length>1)writeClipboard(html,plain,'본문과 Base64 사진 복사 완료 · 네이버에서 사진 확인 필요');
  btn(panel,'PC 사진 공개 업로드 후 전체 복사',()=>uploadMenu(editor,plain)).className='green';
  btn(panel,'이미 네이버에 올린 사진으로 전체 복사',()=>reuseNaverPhotos(files,editor,plain));
  btn(panel,'Base64 포함 전체 복사',()=>writeClipboard(html,plain,'Base64 포함 복사 완료 · 붙여넣은 사진을 확인하세요'));

@@ -202,7 +202,11 @@ function nativeEditor(){
  keyboard.value='키보드 복사 · 여기를 클릭한 뒤 Ctrl+A, Ctrl+C';keyboard.onclick=()=>keyboard.select();
  keyboard.oncopy=e=>{
   e.preventDefault();
-  try{e.clipboardData.setData('text/html',portable(tpl));e.clipboardData.setData('text/plain',runs.map(n=>n.data).join('\n'))}
+  try{
+   const html=portable(tpl),plain=runs.map(n=>n.data).join('\n');
+   if(copySize(html,plain).total>pasteBudget){setTimeout(()=>oversizedCopy(html,plain),0);return}
+   e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',plain)
+  }
   catch(err){notify(err.message)}
  };
  panel.append(keyboard)

@@ -142,6 +142,40 @@ function paper(html){
 $('#preview').onclick=()=>{
  modal(title.value||'미리보기');const b=btn(panel,'모바일 폭 전환',()=>n.classList.toggle('mobile'));const n=paper(body.innerHTML);b.focus()
 };
+function addTemplate(html,end=false){
+ if(end){range=document.createRange();range.selectNodeContents(body);range.collapse(false)}
+ insert(clean(html));
+ if(end)$('main').scrollTop=$('main').scrollHeight
+}
+function chooseParts(t){
+ modal('부분 골라 넣기');
+ const box=el('template');box.innerHTML=clean(t.html);
+ const list=el('div');list.className='partChoices';
+ const selected=[];
+ const options=el('div');options.className='partActions';
+ const selectedHTML=()=>selected.filter(x=>x.check.checked).map(x=>x.html).join('');
+ const cursor=btn(options,'커서에 삽입',()=>addTemplate(selectedHTML()));
+ const end=btn(options,'맨 아래 추가',()=>addTemplate(selectedHTML(),true));
+ end.className='green';
+ const count=el('span');count.role='status';options.append(count);
+ const update=()=>{
+  const n=selected.filter(x=>x.check.checked).length;
+  cursor.disabled=end.disabled=!n;count.textContent=n+'개 선택'
+ };
+ for(const node of box.content.childNodes){
+  const text=node.textContent.trim(),element=node.nodeType===1;
+  if(!element&&!text)continue;
+  const photos=element?[node,...node.querySelectorAll('[data-slot],img')].filter(n=>n.matches('[data-slot],img')&&!n.parentElement?.closest('[data-slot]')):[];
+  const kind=({TABLE:'표',BLOCKQUOTE:'인용',UL:'목록',OL:'목록',HR:'구분선',H2:'소제목',H3:'소제목',PRE:'코드'})[node.tagName]||(photos.length?'사진':'문단');
+  if(!text&&!photos.length&&kind==='문단')continue;
+  const row=el('label'),check=el('input');check.type='checkbox';
+  const summary=text||photos.map(n=>n.dataset.slot||n.alt||'사진').join(' · ')||kind;
+  row.append(check,el('small',kind),el('span',summary.slice(0,95)));list.append(row);
+  selected.push({check,html:element?node.outerHTML:esc(node.data)})
+ }
+ list.onchange=update;update();
+ panel.append(el('p','원하는 부분을 원래 순서로 넣습니다. 커서에 삽입하면 선택한 글이 교체됩니다.'),list,options)
+}
 function fillControls(t){
  const box=el('template');box.innerHTML=clean(t.html);
  const keys=[...new Set(((t.title||'')+' '+box.content.textContent).match(/\[[^\]\n]{1,160}\]/g)||[])];
@@ -154,13 +188,16 @@ function fillControls(t){
   input.placeholder='비워 두면 원래 표시 유지';inputs.set(k,input);
   label.append(input);form.append(label)
  }
- btn(form,'입력한 내용으로 새 글 열기',()=>{
+ function apply(newPost){
   const replace=text=>text.replace(/\[[^\]\n]{1,160}\]/g,k=>inputs.get(k)?.value.trim()||k);
-  if(!archive())return;
+  if(newPost&&!archive())return;
   const walker=document.createTreeWalker(box.content,NodeFilter.SHOW_TEXT);
   while(walker.nextNode())walker.currentNode.data=replace(walker.currentNode.data);
+  if(!newPost)return addTemplate(box.innerHTML);
   load({title:replace(t.title||''),html:box.innerHTML});dialog.close();side.hidden=true
- }).className='green';
+ }
+ btn(form,'입력한 내용으로 새 글 열기',()=>apply(true));
+ btn(form,'빈칸 채워 삽입',()=>apply(false));
  panel.append(form)
 }
 function render(){
@@ -168,28 +205,34 @@ function render(){
  const mine=tab==='내 템플릿';
  const pack=tab==='개인팩';
  const items=(mine?state.mine:pack?collection:tab==='추천'?designs.filter(t=>t.kind==='추천'):tab==='전체'?templates.filter(t=>['추천','전체'].includes(t.kind)):[...designs,...templates].filter(t=>['부분','기본 부분'].includes(t.kind))).filter(t=>(t.name+' '+(t.category||'')).includes($('#search').value.trim()));
+ $('#previewChoice').hidden=tab!=='추천';
+ const bring=$('#bringTemplates');
+ bring.hidden=!mine||!['workspace','assistant'].includes(vaultKey);
+ bring.textContent=(vaultKey==='assistant'?'기본 작업실':'AI 원고함')+'에서 양식 가져오기';
  $('#packActions').hidden=!pack;
  $('#saveTemplate').hidden=pack;
  $('#packAdd').disabled=!items.length;
  $('#packAdd').textContent='선택해서 추가 · '+items.length+'종';
  $('#packAdd').onclick=()=>importCollection(items);
  list.append(el('small','총 '+items.length+'개'));
- if(tab==='추천')list.append(el('small','선택하면 새 글로 열립니다'));
+ if(tab==='추천')list.append(el('small',$('#previewFirst').checked?'미리보기에서 필요한 부분만 추가할 수 있습니다':'선택하면 새 글로 열립니다'));
  for(const b of $('#tabs').children)b.classList.toggle('on',b.textContent===tab);
  items.forEach((t,i)=>{
   const b=btn(list,t.name,()=>{
    const visual=designs.includes(t);
-   if(visual&&t.kind==='추천'){
+   if(visual&&t.kind==='추천'&&!$('#previewFirst').checked){
     if(!archive())return;
     load(t);if(innerWidth<=900)side.hidden=true;
     notify('새 글에 적용했습니다 · 이전 원고는 내 글에 보관됩니다');return
    }
    modal(t.name);
-   btn(panel,'커서에 삽입',()=>insert(clean(t.html))).className='green';
+   btn(panel,'커서에 삽입',()=>addTemplate(t.html)).className='green';
+   btn(panel,'맨 아래 추가',()=>addTemplate(t.html,true));
+   btn(panel,'부분 골라 넣기',()=>chooseParts(t));
    btn(panel,'새 글로 열기',()=>{if(archive()){load(t);dialog.close();if(innerWidth<=900)side.hidden=true}});
    if(mine)templateControls(t);
    else btn(panel,'내 템플릿에 담기',()=>importCollection([t]));
-   if(pack||mine)fillControls(t);
+   fillControls(t);
    const preview=paper(t.html);
    if(!preview.querySelector('img[src^="data:"]')){
     const actions=el('div');panel.insertBefore(actions,preview);
@@ -215,6 +258,13 @@ function render(){
 }
 for(const b of $('#tabs').children)b.onclick=()=>{tab=b.textContent;$('#search').value='';render()};
 $('#search').oninput=render;
+$('#previewFirst').onchange=render;
+$('#bringTemplates').onclick=()=>{
+ if(!db||blocked)return notify('저장소를 확인하세요');
+ const q=db.transaction('workspaces').objectStore('workspaces').get(vaultKey==='assistant'?'workspace':'assistant');
+ q.onerror=()=>notify('양식을 불러오지 못했습니다');
+ q.onsuccess=()=>importCollection(q.result?.data?.mine||[])
+};
 $('#packImport').onclick=()=>$('#personalFile').click();
 $('#closeSide').onclick=()=>side.hidden=true;
 $('#saveTemplate').onclick=savePersonal;
@@ -266,6 +316,7 @@ async function copyContent(heading=false){
  await writeClipboard(html,plain,heading?'제목을 복사했습니다':body.querySelector('[data-slot][data-art]:empty')?'예시 이미지 포함 복사 완료 · 사진 묶음은 표로 변환됩니다':body.querySelector('[data-photos]')?'본문 복사 완료 · 사진 묶음은 표로 변환됩니다':body.querySelector('img')?'본문과 웹 사진을 복사했습니다. 네이버에서 로딩을 확인하세요.':'본문을 복사했습니다. 네이버 본문에 Ctrl+V로 붙여넣으세요.')
 }
 async function writeClipboard(html,plain,message){
+ if(html&&copySize(html,plain).total>pasteBudget){oversizedCopy(html,plain);return false}
  let ok=false;
  try{
   if(!html)await navigator.clipboard.writeText(plain);
@@ -291,8 +342,10 @@ body.addEventListener('copy',e=>{
  const s=getSelection();
  if(!s.rangeCount||s.isCollapsed||!body.contains(s.anchorNode)||s.getRangeAt(0).cloneContents().textContent!==body.textContent)return;
  e.preventDefault();
- if(body.querySelector(localImage)){setTimeout(()=>privatePhotos(exportHtml()),0);return}
- e.clipboardData.setData('text/html',exportHtml());e.clipboardData.setData('text/plain',body.innerText)
+ const html=exportHtml(),plain=body.innerText;
+ if(copySize(html,plain).total>pasteBudget){setTimeout(()=>oversizedCopy(html,plain),0);return}
+ if(body.querySelector(localImage)){setTimeout(()=>privatePhotos(html),0);return}
+ e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',plain)
 });
 const oneCopy=el('button','본문 한 번에 복사');
 oneCopy.id='oneCopy';oneCopy.className='green';
@@ -300,7 +353,7 @@ oneCopy.title='제목 제외 · 목록과 인용구를 편집 가능한 형식�
 $('#copy').before(oneCopy);
 let lastCopyMode=true;
 oneCopy.onclick=async()=>{
- if(!body.textContent.trim()&&!body.querySelector('img,hr,table,[data-art]'))return notify('복사할 본문이 없습니다');
+ if(!body.textContent.trim()&&!body.querySelector('img,hr,table,[data-slot]'))return notify('복사할 본문이 없습니다');
  const html=exportHtml(body,true);
  const checks=[];
  if(body.querySelector(localImage))checks.push('PC 사진 누락 시 전체 복사에서 사진 연결');
@@ -309,7 +362,7 @@ oneCopy.onclick=async()=>{
  if(body.querySelector('blockquote[data-variant],hr[data-variant]'))checks.push('점검에서 인용구·구분선 번호 확인');
  if(body.querySelector('pre'))checks.push('코드는 일반 문단으로 변환');
  const message='본문 복사 완료 · 네이버 본문에 Ctrl+V'+(checks.length?' · 확인할 항목 '+checks.join(', '):'');
- if(await writeClipboard(html,body.innerText,message))lastCopyMode=true
+ lastCopyMode=true;await writeClipboard(html,body.innerText,message)
 };
 $('#copy').onclick=()=>{lastCopyMode=false;return copyContent()};$('#copyTitle').onclick=()=>copyContent(true);
 function markdown(){
@@ -346,6 +399,11 @@ function link(){
 }
 function check(){
  modal('붙여넣기 점검');
+ const html=exportHtml(body,true),plain=body.innerText,size=copySize(html,plain);
+ panel.append(el('h3','본문 복사 예상 용량 · '+pasteKB(size.total)),
+  el('p','글과 서식 '+pasteKB(size.total-size.photos)+' · 내장 사진 '+pasteKB(size.photos)+' · 네이버 제한 5 MB'),
+  el('small','HTML과 일반 텍스트의 합계입니다. 원라이트는 4.5 MB를 넘으면 복사 전에 안내합니다.'));
+ if(size.photos||size.total>pasteBudget)btn(panel,'용량 줄이기와 분할 복사',()=>oversizedCopy(html,plain));
  panel.append(el('p','제목과 본문을 각각 복사하세요. 일반 붙여넣기(Ctrl+V)를 사용해야 서식이 전달됩니다.'));
  const blanks=[...new Set((title.value+' '+body.innerText).match(/\[[^\]\n]+\]/g)||[])];
  panel.append(el('h3','남은 입력 칸 '+blanks.length+'종'));
