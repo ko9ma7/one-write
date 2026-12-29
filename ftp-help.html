@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산노트 · 사용과 설치</title><link rel="stylesheet" href="portal.css?v=130"></head>
+<body>
+<header><div class="head wrap"><a class="brand" href="index.html">계산노트</a>
+<nav aria-label="서비스"><a href="index.html">계산기 모음</a><a href="webp.html">이미지 변환</a><a href="write/index.html">글 작업실</a></nav></div></header>
+<main class="wrap">
+<div class="crumb"><a href="index.html">계산노트</a> / 사용과 설치</div>
+<h1>계산 결과를 글에 활용하기</h1>
+<section class="explanation"><h2>조건을 바꿔 비교해 보세요</h2>
+<p>검색창에 용도나 단위를 입력하세요. 8만원 20% 할인, 84㎡, 27인치, 2만원 3명, 125*8처럼 입력하면 바로 답을 볼 수 있습니다. 상세 보기를 누르면 조건을 이어받습니다. 키보드에서는 / 키로 검색을 시작합니다. 계산기를 열면 예시가 나오고, 값을 바꾸면 결과가 바로 갱신됩니다. 비교 기준을 저장하고 다른 조건을 입력하면 달라진 항목을 확인할 수 있습니다. 대출·적금·복리는 기간별 내역을 CSV로 저장할 수 있습니다.</p>
+<p>별표와 최근에 연 계산기 목록은 해당 브라우저에서만 보입니다. 링크 복사로 보내는 주소에는 입력값이 들어가지 않습니다. 결과 복사와 이미지 저장에는 입력 조건이 포함되므로 공유하기 전에 확인하세요.</p>
+<p><a href="loan.html">대출 상환 비교 →</a>　<a href="discount.html">할인 계산 →</a></p></section>
+<section class="explanation"><h2>글에 표와 사진을 넣으려면</h2>
+<p>계산기에서 글에 넣기를 누르고 글 작업실에서 표를 확인한 뒤 맨 아래 추가를 선택하세요. 사진을 선택하면 일반 JPG·PNG는 긴 변 최대 2,560px의 WebP로 변환됩니다. 움직이는 GIF와 기존 WebP는 원본 형식을 유지합니다. 여러 장을 별도로 줄여야 할 때는 이미지 변환에서 품질과 크기를 조정해 ZIP으로 받으세요.</p>
+<p>템플릿에서 전체 디자인 또는 필요한 부분을 고르세요. 내 템플릿에 저장하고 내 도구에서 자주 쓰는 기능을 고정할 수 있습니다. 내 글의 전체 백업을 이용해 브라우저 밖에도 사본을 보관하세요.</p>
+<p>네이버에서 붙여넣을 때는 제목을 먼저 복사하고 본문을 따로 복사합니다. 4.5 MB를 초과한다는 안내가 뜨면 사진 줄이기나 분할 복사를 선택하세요. 네이버가 사진이나 일부 서식을 제외하면 해당 사진을 네이버에 따로 넣어야 합니다.</p>
+<p><a href="write/index.html">글 작업실 열기 →</a>　<a download href="one-write-templates.json">개인 템플릿 16종 받기</a></p></section>
+<section class="explanation"><h2>AI 작성 스킬</h2>
+<p>one-write.zip을 풀고 그 안의 one-write 폴더를 Codex의 개인 스킬 폴더인 ~/.agents/skills/에 넣습니다. 기존 설치가 있으면 먼저 백업하세요. 새 대화에서 스킬 이름과 이 사이트 주소를 함께 알려 주세요. 로컬 원고 파일 생성은 Node.js 18 이상이 필요합니다.</p>
+<p>요청 예시　“one-write 스킬로 방금 지정한 사이트에서 세 가지 견적을 비교해 줘. 계산기에서 부가세와 단가를 확인하고 비교표와 요약을 넣어 원고를 만들어 줘. 발행 전에는 내가 검토할게.”</p>
+<p><a download href="one-write.zip">AI 스킬 ZIP 받기</a>　<a href="write/index.html?studio=assistant">AI 원고함 열기 →</a></p></section>
+<section class="explanation"><h2>FTP 설치</h2>
+<p>calcnote-ftp.zip을 한 번만 풀고 index.html과 write, thumbs 폴더를 포함한 모든 내용을 같은 위치에 올리세요. one-write.zip은 그대로 둡니다. 기존 홈페이지가 있다면 새 하위 폴더를 사용하세요. PHP나 데이터베이스는 필요 없습니다. 한글 파일은 UTF-8로 전송하고 HTTPS로 접속하세요.</p>
+<p>글과 사진은 작성자 브라우저에 저장되며 FTP 서버로 자동 전송되지 않습니다. 브라우저 데이터 삭제, 기기 변경 또는 도메인 변경 전에는 내 글에서 전체 백업을 받으세요.</p></section>
+</main><footer><div class="wrap">© KO9MA LAB　<a href="index.html">계산기 모음으로 돌아가기</a></div></footer>
+</body></html>

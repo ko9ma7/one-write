@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b604c"><title>WebP 이미지 변환 | 계산노트</title><meta name="description" content="사진을 기기에서 일괄 압축하고 미리 본 뒤 개별 WebP 또는 ZIP으로 다운로드하세요.">
+<meta property="og:title" content="WebP 이미지 변환 | 계산노트"><meta property="og:description" content="사진을 기기에서 일괄 압축하고 미리 본 뒤 개별 WebP 또는 ZIP으로 다운로드하세요.">
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="portal.css?v=130">
+<script defer src="icons.js"></script><script defer src="../calc-engine.js?v=130"></script>
+<script defer src="fflate.js"></script>
+<script defer src="portal.js?v=130"></script><script defer src="convert.js?v=130"></script>
+</head><body data-page="webp">
+<header><div class="wrap head"><a class="brand" href="index.html"><b><svg class="ic" aria-hidden="true"><use href="#i-calculator"></use></svg></b>계산노트</a>
+<nav aria-label="서비스"><a href="index.html" class="">계산기 모음</a><a href="webp.html" class="current">이미지 변환</a><a class="writeLink" href="../index.html">글 작업실<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></nav>
+<div class="personal"><a href="index.html#saved" aria-label="즐겨찾기"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg><span>즐겨찾기</span></a><a href="index.html#recent" aria-label="최근 사용"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw-clock"></use></svg><span>최근 사용</span></a></div></div></header>
+<main class="wrap">
+ <div class="crumb"><a href="index.html">계산기 모음</a><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"></use></svg>이미지 변환</div><section class="detail"><div class="title"><div><h1>WebP 이미지 변환</h1><p>사진을 서버로 보내지 않고 이 브라우저에서 크기와 용량을 줄입니다.</p></div></div>
+ <div class="work media"><section class="entry"><h2>변환 설정</h2>
+ <label>긴 변 최대 크기<select id="edge"><option value="0">원본 크기</option><option value="2560">2,560 px</option><option selected value="1920">1,920 px</option><option value="1280">1,280 px</option><option value="886">886 px · 블로그 본문</option><option value="640">640 px</option></select></label>
+ <label>이미지 품질 <output id="q">85%</output><input id="quality" type="range" min="30" max="100" value="85"></label>
+ <button id="convert" class="primary" disabled>다시 변환</button>
+ <p>원본 파일은 그대로 유지됩니다. 움직이는 사진은 정지 화면으로 변환되고 위치 정보 등 메타데이터는 빠집니다.</p></section>
+ <div><label id="drop"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg><b>사진을 놓거나 파일 선택</b><span>JPG · PNG · WebP · GIF</span><input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" id="upload"></label>
+ <div id="progress" role="status">선택한 사진은 자동으로 변환됩니다.</div>
+ <div class="actions"><button class="primary" id="bundle" disabled><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg> ZIP 받기</button><button id="emptyFiles" disabled>목록 비우기</button></div></div></div>
+ <div id="files"></div><div class="explanation"><h2>블로그에 사진을 넣으시나요?</h2><p>글 작업실에서 PC 사진을 넣으면 정지 사진을 WebP로 보관합니다. 복사 용량은 본문과 내장 사진을 합산해 점검할 수 있어요.</p><a class="writeLink" href="../index.html">글 작업실 열기 →</a>　<a href="clipboard.html">복사 용량 계산 →</a></div></section></main>
+<footer><div class="wrap"><strong>계산노트</strong><span>© KO9MA LAB</span><a href="index.html">전체 계산기</a><a href="webp.html">WebP 변환</a><a class="writeLink" href="../index.html">글 작업실</a><button id="privacy">저장 정보 관리</button></div></footer>
+<dialog id="prefs"><h2>이 기기의 저장 정보</h2><p>즐겨찾기와 최근에 연 계산기 이름은 현재 브라우저에만 저장합니다. 계산 입력값은 기록 목록에 남기지 않습니다. 작업실로 가져온 자료와 원고는 작업실에서 따로 관리합니다.</p><button id="clearHistory">최근 사용 지우기</button> <button id="closePrefs">닫기</button></dialog>
+<div id="toast" role="status" hidden></div></body></html>

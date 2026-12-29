@@ -10,7 +10,11 @@ const image=require('node:fs').readFileSync('transfer-test.png');
   let calls=0;
   await p.route('https://api.cloudinary.com/**',async r=>{
    calls++;
-   assert.ok(!r.request().postDataBuffer().includes(Buffer.from('PRIVATE_TEXT')));
+   const body=r.request().postDataBuffer();
+   assert.ok(!body.includes(Buffer.from('PRIVATE_TEXT')));
+   assert.ok(body.includes(Buffer.from('filename="photo.webp"')));
+   assert.ok(body.includes(Buffer.from('Content-Type: image/webp')));
+   assert.ok(body.includes(Buffer.from('WEBPVP8')));
    await r.fulfill({headers:{'Access-Control-Allow-Origin':'*'},status:calls===2?400:200,json:{secure_url:'https://res.cloudinary.com/studio-test/image/upload/'+calls+'.png'}})
   });
   await p.route('https://res.cloudinary.com/**',r=>r.fulfill({contentType:'image/png',body:image}));

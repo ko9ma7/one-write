@@ -29,8 +29,8 @@ if(input.endsWith('.json')){
 }
 if(!post.title||!post.html)throw Error('첫 줄에 # 제목과 본문을 넣어주세요');
 const nonce=randomUUID(),id=randomUUID();
-const licenses=['NanumGothic','NanumMyeongjo'].map(font=>read('fonts/'+font+'-OFL.txt')).join('\n');
-let file=read('index.html').replace("default-src 'self';","default-src 'self'; script-src 'nonce-"+nonce+"'; font-src 'self' data:;");
+const licenses=['NanumGothic','NanumMyeongjo'].map(font=>read('fonts/'+font+'-OFL.txt')).concat(read('capture-license.txt')).join('\n');
+let file=read('index.html').replace('href="calc/index.html"','href="https://ko9ma7.github.io/one-write/calc/"').replace("default-src 'self';","default-src 'self'; script-src 'nonce-"+nonce+"'; font-src 'self' data:;");
 file=file.replace('</head>',()=>'<template id="font-licenses">'+licenses.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template></head>');
 file=file.replace(/<link rel="stylesheet" href="([^"?]+)[^"]*">/g,(_,f)=>'<style>'+read(f).replace(/url\("fonts\/([a-zA-Z-]+\.ttf)"\)/g,(_,font)=>'url("data:font/ttf;base64,'+fs.readFileSync(path.join(root,'fonts',font)).toString('base64')+'")')+'</style>');
 file=file.replace(/<script src="([^"?]+)[^"]*"><\/script>/g,(_,f)=>{

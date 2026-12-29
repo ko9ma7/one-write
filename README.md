@@ -1,4 +1,31 @@
-# 원라이트 · One Write
+# 계산노트와 원라이트
+
+[계산노트 열기](https://ko9ma7.github.io/one-write/calc/) · [FTP 배포 ZIP 받기](https://github.com/ko9ma7/one-write/releases/latest/download/calcnote-ftp.zip) · [WebP 일괄 변환](https://ko9ma7.github.io/one-write/calc/webp.html)
+
+## 1.3에서 달라진 점
+
+- 일상·쇼핑, 수학·비율, 금융·사업, 날짜·시간, 단위·공간, 이동·여행, 콘텐츠·IT 계산기 62종을 제공합니다. 검색창에 '8만원 20% 할인', '84㎡', '2만원 3명', '125*8'처럼 입력하면 바로 계산합니다. 상세 보기에서 비교 기준을 저장하고 값을 바꿔 보세요.
+- 대출 상환 방식 3종, 적금, 복리의 기간별 내역은 CSV로 내려받습니다. 금리·환율·세율은 직접 입력하는 예시 조건입니다. 각 도구에서 계산식과 반올림 기준을 확인하세요.
+- 링크 복사에는 입력값이 포함되지 않습니다. 즐겨찾기와 최근 방문은 브라우저에 보관합니다. 계산 결과와 입력 조건은 표, 복사한 글, 결과 이미지에 포함될 수 있습니다.
+- 글에 넣기로 원라이트에 표를 보냅니다. 작업실에서도 같은 계산식을 씁니다. 복사 용량은 작업실에서 실제 원고 기준으로 확인하세요. JPG·PNG를 직접 넣으면 최대 긴 변 2,560px의 WebP로 저장합니다. GIF와 기존 WebP는 유지하며 WebP를 지원하지 않는 환경에서는 PNG로 저장될 수 있습니다. 별도 이미지 변환 페이지는 최대 50장씩 처리하며 애니메이션은 정지 이미지로 바뀝니다.
+- 계산기 카드는 배포 준비 중 실제 결과 패널을 캡처합니다. 글과 템플릿은 목록에 보이는 시점에 미리보기를 렌더링합니다. 다른 사이트에서 불러오는 사진은 미리보기에서 대체 텍스트로 나올 수 있습니다.
+
+## FTP로 올리기
+
+calcnote-ftp.zip을 한 번만 풀어 index.html, write/, thumbs/, one-write.zip 등 전체 내용을 같은 폴더에 올리세요. 기존 홈페이지가 있으면 별도 하위 폴더를 사용하세요. 웹 서버는 UTF-8과 HTTPS를 권장합니다. 서버에서 빌드하거나 데이터베이스를 설치할 필요가 없습니다.
+
+- index.html은 계산노트, webp.html은 이미지 변환, write/index.html은 글 작업실, help.html은 설치와 사용 안내입니다. GitHub Pages에서는 기존 주소를 유지해 루트가 편집기이고 calc/가 계산노트입니다.
+- 원고와 사진은 브라우저에 보관합니다. 기기나 도메인을 옮기기 전에는 내 글에서 전체 백업을 받으세요. 별도의 공개 업로드는 글 작업실에서 직접 동의한 경우에만 실행됩니다.
+
+### 계산기 추가와 배포본 재생성
+
+개발 PC에서 Git, Python 3, Node.js 18 이상과 Playwright Chromium을 준비합니다. calc-engine.js의 makeCatalog에 기존 항목과 같은 형식으로 고유 ID, 이름, 설명, 공식, 입력 필드, 계산 함수를 추가합니다. 새 분야에는 build-portal.cjs의 아이콘과 calc/portal.css의 색을 지정하세요. 테스트에 해당 계산의 기준값과 총 개수를 반영하세요.
+
+1. python package-ftp.py 명령이 HTML과 카드용 WebP를 자동 생성하고 AI 스킬 검사 후 outputs/calcnote-ftp.zip과 outputs/ftp-ready/를 만듭니다.
+2. node ftp-check.cjs 명령은 풀린 폴더를 로컬 하위 경로에 서비스하며 모바일·PC 페이지와 주요 다운로드를 검증합니다.
+3. GitHub Pages에는 생성된 calc/ 파일과 공유 스크립트도 함께 올립니다. 사용된 글꼴과 라이브러리의 라이선스는 fonts/, calc/와 capture-license.txt에 있습니다.
+
+## 원라이트 · One Write
 
 [편집기 열기](https://ko9ma7.github.io/one-write/) · [AI 원고함](https://ko9ma7.github.io/one-write/?studio=assistant) · [검증 범위](TRANSFER.md)
 

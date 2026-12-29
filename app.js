@@ -249,11 +249,11 @@ function render(){
   else if(pack){
    const meta=el('span'),label=el('small',t.category),count=(t.html.match(/data-slot=/g)||[]).length;
    meta.append(label,el('strong',t.name),el('small',count?'사진 '+count+'칸':'글 중심'));
-   const cover=templateThumb(t.html);
+   const cover=templateThumb(t);
    const accent=t.html.match(/#[0-9a-f]{6}/i)?.[0]||'#04765b';
    cover.style.borderLeft='4px solid '+accent;
    b.replaceChildren(cover,meta)
-  }else b.prepend(templateThumb(t.html))
+  }else b.prepend(templateThumb(t))
  })
 }
 for(const b of $('#tabs').children)b.onclick=()=>{tab=b.textContent;$('#search').value='';render()};
@@ -382,9 +382,8 @@ async function images(files){
  let html='';
  for(const f of files){
   if(!/^image\/(jpeg|png|gif|webp)$/.test(f.type))continue;
-  const reader=new FileReader();
   try{
-   const src=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f)});
+   const src=await localPhoto(f);
    const img=el('img');img.alt=f.name;img.src=src;html+='<p>'+img.outerHTML+'</p>'
   }catch{notify('사진을 읽지 못했습니다')}
  }

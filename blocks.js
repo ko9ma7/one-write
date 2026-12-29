@@ -1,17 +1,4 @@
 'use strict';
-function templateThumb(html){
- const thumb=el('i'),tmp=el('template');tmp.innerHTML=html;
- const lines=[...tmp.content.children].slice(0,8);
- const rows=lines.map((n,i)=>{
-  const y=9+i*7;
-  if(n.tagName==='TABLE')return '<path stroke="#829dad" d="M9 '+y+'h46v5H9z m22 0v5"/>';
-  if(n.tagName==='BLOCKQUOTE')return '<path stroke="#157655" stroke-width="2" d="M18 '+y+'h28"/>';
-  const bold=/^H|^STRONG/.test(n.tagName);
-  return '<rect x="9" y="'+y+'" width="'+Math.min(48,6+n.textContent.length*(bold?3:1.3))+'" height="'+(bold?3:2)+'" fill="'+(bold?'#25443c':'#b2baba')+'"/>'
- });
- thumb.innerHTML='<svg viewBox="0 0 66 70" width="66" height="70" fill="none" aria-hidden="true"><rect x="4" y="3" width="57" height="64" rx="2" fill="white" stroke="#dedede"/>'+rows.join('')+'</svg>';
- return thumb
-}
 function mediaLink(kind){
  modal(kind+' 링크');
  panel.append(el('p','본문에 클릭할 수 있는 링크로 삽입합니다. 네이버 전용 '+kind+' 첨부는 글쓰기 화면에서 추가하세요.'));

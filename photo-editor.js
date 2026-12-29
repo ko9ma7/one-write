@@ -160,16 +160,15 @@ function imageOptions(img,replaceNow=false){
  btn(bottom,'사진 교체',()=>file.click());
  file.onchange=async()=>{
   const f=file.files[0];if(!f||!/^image\/(png|jpeg|gif|webp)$/.test(f.type))return;
-  const reader=new FileReader();reader.onload=async()=>{
-   const next=el('img');next.src=reader.result;
-   try{await next.decode();source=next;replacement=true;alt.value=f.name;width.value=Math.min(886,next.naturalWidth);activate()}
-   catch{notify('사진 파일을 읽을 수 없습니다')}
-  };reader.readAsDataURL(f)
+  try{
+   const next=el('img');next.src=await localPhoto(f);
+   await next.decode();source=next;replacement=true;alt.value=f.name;width.value=Math.min(886,next.naturalWidth);activate()
+  }catch{notify('사진 파일을 읽을 수 없습니다')}
  };
  if(replaceNow)file.click();
  btn(bottom,'이미지 다운로드',()=>{
   if(!readable)return;
-  const a=el('a');a.download='photo.png';a.href=rendered().toDataURL();a.click()
+  const a=el('a');a.href=webpData(rendered());a.download=a.href.startsWith('data:image/webp')?'photo.webp':'photo.png';a.click()
  });
  btn(bottom,'사진 삭제',()=>{if(confirm('원고에서 이 사진을 뺄까요?')){const slot=img.closest('[data-slot]');if(slot)slot.replaceChildren();else img.remove();save();dialog.close()}});
  if(priorImages.has(img))btn(bottom,'이전 사진 복원',()=>{img.replaceWith(priorImages.get(img));save();dialog.close()});
@@ -180,7 +179,7 @@ function imageOptions(img,replaceNow=false){
   let src=source.src;
   if(modified&&readable){
    const output=rendered();
-   src=output.toDataURL(source.src.startsWith('data:image/jpeg')?'image/jpeg':'image/png',.94);
+   src=webpData(output,.94);
    if(src==='data:,')return notify('처리할 수 없는 크기입니다')
   }
   if(modified||replacement)priorImages.set(img,img.cloneNode(true));

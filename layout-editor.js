@@ -39,9 +39,7 @@ function layoutAttrs(n,node){
  }
 }
 function renderCards(button,t){
- const thumb=el('i'),text=el('span'),category=el('small',t.category);
- thumb.style.backgroundImage='url("'+layoutArt(t.category+' '+t.name,designs.indexOf(t))+'")';
- thumb.style.backgroundSize='cover';thumb.style.backgroundPosition='center';
+ const thumb=templateThumb(t),text=el('span'),category=el('small',t.category);
  text.append(category,el('span',t.name));button.replaceChildren(thumb,text)
 }
 function samplePhoto(slot){
@@ -54,7 +52,8 @@ function samplePhoto(slot){
  if(!original)return '';
  const wide=!!slot.closest('[data-photos="1"]');
  const match=[...t.content.querySelectorAll('[data-art="'+key+'"]')].find(n=>!!n.closest('[data-photos="1"]')===wide)||original;
- return 'https://ko9ma7.github.io/one-write/samples/'+key+(match.closest('[data-photos="1"]')?'-wide':'')+'.jpg'
+ const base=location.protocol==='file:'?'https://ko9ma7.github.io/one-write/':location.href;
+ return new URL('samples/',base).href+key+(match.closest('[data-photos="1"]')?'-wide':'')+'.jpg'
 }
 // The receiving editor may read the HTML width attribute before applying CSS.
 function fitSlotPhoto(img,slot){
@@ -117,7 +116,7 @@ async function putPhotos(files,slots){
  for(const f of photos.slice(0,slots.length)){
   const img=el('img');img.alt=f.name;img.referrerPolicy='no-referrer';
   try{
-   img.src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});
+   img.src=await localPhoto(f);
    await img.decode();
    if(!body.contains(slots[done]))break;
    slots[done++].replaceChildren(img)

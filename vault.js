@@ -42,7 +42,7 @@ async function startVault(){
   }
  }catch{
   blocked=true;showFailure('저장소를 열 수 없습니다. 현재 글을 파일로 내보내세요.')
- }finally{document.body.inert=false;document.body.dataset.ready='true'}
+ }finally{document.body.inert=false;document.body.dataset.ready='true';if(ready)importCalculation()}
 }
 function persist(){
  if(!ready||blocked)return;
@@ -97,12 +97,7 @@ async function snapshotPhoto(url){
  try{
   img.src=url;
   await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(reject,9000)})]);
-  const canvas=el('canvas');
-  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-  canvas.getContext('2d').drawImage(img,0,0);
-  const data=canvas.toDataURL('image/png');
-  if(!data.startsWith('data:image/png;base64,'))throw Error('이미지 변환 실패');
-  return data
+  return stillData(img)
  }finally{clearTimeout(timer);img.removeAttribute('src')}
 }
 let exporting=false;
@@ -156,7 +151,7 @@ function storePost(){
  if(!ready||blocked)return notify('저장 상태를 확인하고 파일로 내보내세요');
  if(!title.value.trim()&&!body.textContent.trim()&&!body.querySelector('img,hr,table'))return notify('제목이나 본문을 입력하세요');
  flush();
- activeId=activeId||crypto.randomUUID();
+ activeId=activeId||(crypto.randomUUID?.()||crypto.getRandomValues(new Uint32Array(4)).join('-'));
  const doc={...current(),updated:Date.now()};
  state.drafts=state.drafts.filter(d=>d.id!==activeId);
  state.drafts.unshift(doc);save();
@@ -185,7 +180,7 @@ function drawShelf(){
   rows.append(el('h3','저장한 글 '+docs.length+'개'));
   docs.forEach((doc,i)=>{
    const row=el('div');row.className='shelf';rows.append(row);
-   btn(row,doc.title||'제목 없음 '+(docs.length-i),()=>openPost(doc));
+   const open=btn(row,doc.title||'제목 없음 '+(docs.length-i),()=>openPost(doc));open.prepend(templateThumb(doc));
    btn(row,'전체 복사',()=>copyPost(doc));
    btn(row,'파일',()=>exportPost(doc));
    if(doc.id&&location.protocol==='https:'){

@@ -4,6 +4,7 @@ const communityTemplates = [
  // {kind:'부분', name:'출처 안내', html:'<p><b>자료 출처</b> [기관명과 기준일]</p>'},
 ];
 const communityTools = [
+ {name:'계산기',icon:'M4 2h16v20H4z M7 5h10v4H7z M7 13h2 M11 13h2 M15 13h2 M7 17h2 M11 17h2 M15 17h2',run:calculator},
  {
   name:'오늘 날짜',
   icon:'M3 5h18v16H3z M3 10h18 M8 2v6 M16 2v6 M9 15h6',

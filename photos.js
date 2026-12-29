@@ -95,7 +95,7 @@ function uploadMenu(editor=body,plain=editor.innerText,direct=false){
  const cloud=field('Cloud name',config.cloud),preset=field('Unsigned upload preset',config.preset);
  const help=el('a','Cloudinary 업로드 설정 안내');
  help.href='https://cloudinary.com/documentation/upload_presets';help.target='_blank';help.rel='noopener noreferrer';
- panel.append(help,el('p','API 키나 비밀번호는 입력하지 마세요. 이 브라우저에 위 두 설정을 기억합니다. 사진은 PNG로 변환됩니다. 움직이는 GIF는 첫 화면만 남습니다.'));
+ panel.append(help,el('p','API 키나 비밀번호는 입력하지 마세요. 이 브라우저에 위 두 설정을 기억합니다. 업로드할 사진은 WebP로 변환합니다. WebP를 지원하지 않으면 PNG로 저장하며 움직이는 GIF는 정지 화면으로 바뀝니다.'));
  const status=el('p');status.setAttribute('role','status');panel.append(status);
  const forget=btn(panel,'설정 지우기',()=>{localStorage.removeItem(hostingKey);cloud.value=preset.value='';status.textContent='연결 설정을 지웠습니다. 업로드한 사진은 유지됩니다.'});
  const start=btn(panel,'공개 업로드 및 전체 복사',async()=>{
@@ -114,7 +114,10 @@ function uploadMenu(editor=body,plain=editor.innerText,direct=false){
     if(!file.matches(localImage)){done++;continue}
     status.textContent='공개 업로드 및 주소 확인 중 '+(done+1)+' / '+files.length;
     const src=file.src,form=new FormData();
-    form.append('file',await pngBlob(file),'photo.png');form.append('upload_preset',id);
+    await file.decode();
+    const [header,encoded]=(file.src.startsWith('data:image/webp;')?file.src:stillData(file)).split(',');
+    const blob=new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))],{type:header.slice(5,header.indexOf(';'))});
+    form.append('file',blob,blob.type==='image/webp'?'photo.webp':'photo.png');form.append('upload_preset',id);
     const response=await fetch('https://api.cloudinary.com/v1_1/'+name+'/image/upload',{
      method:'POST',body:form,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
      signal:AbortSignal.any([controller.signal,AbortSignal.timeout(60000)])

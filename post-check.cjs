@@ -36,7 +36,7 @@ const {pathToFileURL}=require('node:url');
  await click(title);await image.evaluate(n=>n.decode());
  assert.equal(await image.evaluate(n=>n.naturalWidth),160);
  await click('전체 복사');await click('Base64 포함 전체 복사');
- await page.waitForFunction(()=>window.lastCopy?.includes('data:image/png;base64,'));
+ await page.waitForFunction(()=>window.lastCopy?.includes('data:image/webp;base64,'));
  assert.ok(await page.evaluate(()=>window.lastCopy.includes('<table')&&window.lastCopy.includes('<blockquote>')));
  await page.locator('#close').click();await page.setViewportSize({width:360,height:750});await image.click();await click('사진 편집');
  assert.equal(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1),true);

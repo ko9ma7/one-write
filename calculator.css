@@ -1,0 +1,20 @@
+.calculator{padding-top:14px;font-variant-numeric:tabular-nums}
+.calculator>label{display:flex;align-items:center;gap:12px;color:#495c56;font-size:13px}
+.calculator select{border:1px solid #bdcdc7;padding:9px;min-height:40px}
+.calculator>label select{flex:1;font-weight:600;font-size:15px;color:#172e28}
+.calcTabs,.calcFields{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:15px 0}
+#panel .calcTabs button{font-size:13px;margin:0;padding:7px 10px}
+.calcTabs button[aria-pressed=true]{background:#e6f5ef;color:#006747;border-color:#83b7a1}
+.calcFields label{flex:1 1 125px;min-width:0;font-size:13px}
+.calcFields label input{font-size:16px;margin:6px 0 0;border-color:#bdcdc7}
+.calcFields select{margin-top:22px;font-size:18px}
+.calcResult{display:grid;gap:6px;padding:18px;background:#f1f7f5;border-radius:8px;overflow-wrap:anywhere;margin:12px 0;line-height:1.6}
+.calcResult strong{font-size:24px;color:#006747}
+.calcResult+div button:disabled{opacity:.55;cursor:default}
+@media(max-width:480px){
+ .calcFields label{flex-basis:100%}
+ .calcFields select{margin:0}
+ .calcTabs{gap:5px}
+ #panel .calcTabs button{padding:7px}
+ .calcResult strong{font-size:21px}
+}

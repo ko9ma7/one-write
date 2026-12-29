@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b604c"><title>계산노트 · 생활, 금융, 날짜, 단위 계산기</title><meta name="description" content="일상과 업무를 위한 계산기 62종. 퍼센트, 할인, 날짜, 대출, 단위 계산과 이미지 변환을 한곳에서 이용하세요.">
+<meta property="og:title" content="계산노트 · 생활, 금융, 날짜, 단위 계산기"><meta property="og:description" content="일상과 업무를 위한 계산기 62종. 퍼센트, 할인, 날짜, 대출, 단위 계산과 이미지 변환을 한곳에서 이용하세요.">
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="portal.css?v=130">
+<script defer src="icons.js"></script><script defer src="../calc-engine.js?v=130"></script>
+
+<script defer src="portal.js?v=130"></script>
+</head><body data-page="index">
+<header><div class="wrap head"><a class="brand" href="index.html"><b><svg class="ic" aria-hidden="true"><use href="#i-calculator"></use></svg></b>계산노트</a>
+<nav aria-label="서비스"><a href="index.html" class="current">계산기 모음</a><a href="webp.html" class="">이미지 변환</a><a class="writeLink" href="../index.html">글 작업실<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></nav>
+<div class="personal"><a href="index.html#saved" aria-label="즐겨찾기"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg><span>즐겨찾기</span></a><a href="index.html#recent" aria-label="최근 사용"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw-clock"></use></svg><span>최근 사용</span></a></div></div></header>
+<main class="wrap">
+<section class="intro">
+ <div class="discovery"><div class="kicker"><i></i>생활과 업무를 위한 계산기 62종</div>
+ <h1>어떤 계산이 필요하세요?</h1>
+ <div class="lookup"><svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" autocomplete="off" id="search" aria-label="계산기 검색" placeholder="계산기 검색 또는 8만원 20% 할인" maxlength="120"><kbd>/</kbd></div>
+ <a id="instant" href="index.html" hidden><span role="status"></span>상세 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+ <div class="quick"><span>바로가기</span><a href="percent.html">퍼센트</a><a href="days.html">디데이</a><a href="loan.html">대출 상환</a><a href="area.html">평수</a></div></div>
+ <div class="padwrap"><button id="togglePad" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-calculator"></use></svg> 빠른 계산기 열기</button>
+ <section class="pad" aria-label="빠른 계산기" tabindex="0"><div class="display"><span id="expression">빠른 계산</span><output id="answer" aria-live="polite">0</output></div>
+ <div class="keys"><button data-key="C">C</button><button data-key="±">±</button><button data-key="%">%</button><button data-key="÷">÷</button><button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="×">×</button><button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="−">−</button><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="+">+</button><button data-key="0">0</button><button data-key=".">.</button><button data-key="⌫" aria-label="한 자리 지우기">⌫</button><button data-key="=">=</button></div></section></div>
+</section>
+<div id="browse"><div class="filters"><button data-group="all" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-layout-grid"></use></svg>전체</button><button data-group="0"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</button><button data-group="1"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</button><button data-group="2"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</button><button data-group="3"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</button><button data-group="4"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</button><button data-group="5"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg>이동·여행</button><button data-group="6"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</button></div>
+<div class="bar"><h2 id="heading">전체 계산기</h2><span id="count" role="status">62</span>
+ <div class="switch"><button aria-pressed="true" id="cards" aria-label="화면 미리보기"><svg class="ic" aria-hidden="true"><use href="#i-layout-grid"></use></svg></button><button aria-pressed="false" id="list" aria-label="목록 보기"><svg class="ic" aria-hidden="true"><use href="#i-list"></use></svg></button></div></div>
+<div id="empty" hidden><p></p><button class="primary" id="resetSearch">전체 보기</button></div>
+<div class="grid" id="catalog">
+ <article data-id="percent" class="tile c1">
+ <a href="percent.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/percent.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>퍼센트 계산기</h3><p>전체 금액이나 수량의 몇 %인지 계산</p></div></a><button class="favorite" aria-label="퍼센트 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="discount" class="tile c0">
+ <a href="discount.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/discount.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</span><h3>할인 계산기</h3><p>쿠폰과 추가 할인을 차례로 적용한 결제 금액</p></div></a><button class="favorite" aria-label="할인 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="area" class="tile c4">
+ <a href="area.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/area.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>평수 계산기</h3><p>제곱미터와 평, 토지 면적 단위 환산</p></div></a><button class="favorite" aria-label="평수 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="days" class="tile c3">
+ <a href="days.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/days.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>디데이 계산기</h3><p>기준일에서 목표일까지 남은 날짜</p></div></a><button class="favorite" aria-label="디데이 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="vat" class="tile c2">
+ <a href="vat.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/vat.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>부가세 계산기</h3><p>공급가액에 세액을 더한 합계</p></div></a><button class="favorite" aria-label="부가세 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="loan" class="tile c2">
+ <a href="loan.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/loan.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>대출 상환 계산기</h3><p>원리금균등·원금균등·만기일시 상환 방식 비교</p></div></a><button class="favorite" aria-label="대출 상환 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="split" class="tile c0">
+ <a href="split.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/split.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</span><h3>더치페이</h3><p>나머지 1원까지 맞추는 모임 정산</p></div></a><button class="favorite" aria-label="더치페이 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="shift" class="tile c3">
+ <a href="shift.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/shift.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>근무시간</h3><p>출퇴근 시각에서 휴게시간 빼기</p></div></a><button class="favorite" aria-label="근무시간 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="work" class="tile c3">
+ <a href="work.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/work.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>업무 절감 시간</h3><p>반복 업무 자동화로 매달 아끼는 시간</p></div></a><button class="favorite" aria-label="업무 절감 시간 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="aspect" class="tile c6">
+ <a href="aspect.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/aspect.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>사진 비율 계산기</h3><p>이미지 비율을 유지할 새 높이 계산</p></div></a><button class="favorite" aria-label="사진 비율 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="margin" class="tile c2">
+ <a href="margin.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/margin.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>판매 마진율</h3><p>원가와 수수료를 뺀 판매 잔액</p></div></a><button class="favorite" aria-label="판매 마진율 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="text" class="tile c6">
+ <a href="text.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/text.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>글자 수·읽는 시간</h3><p>공백 제외 글자, 단어, UTF-8 바이트 세기</p></div></a><button class="favorite" aria-label="글자 수·읽는 시간 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="compound" class="tile c2">
+ <a href="compound.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/compound.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>복리 계산기</h3><p>원금을 재투자했을 때의 미래 금액</p></div></a><button class="favorite" aria-label="복리 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="change" class="tile c1">
+ <a href="change.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/change.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>증감률 계산기</h3><p>기준값 대비 증가율과 감소율</p></div></a><button class="favorite" aria-label="증감률 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="fuel" class="tile c5">
+ <a href="fuel.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/fuel.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg>이동·여행</span><h3>주유비 계산기</h3><p>거리·연비·유가로 예상 기름값 계산</p></div></a><button class="favorite" aria-label="주유비 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="statistics" class="tile c1">
+ <a href="statistics.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/statistics.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>평균·중앙값</h3><p>숫자 목록의 합계, 평균, 분포</p></div></a><button class="favorite" aria-label="평균·중앙값 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="unit-price" class="tile c0">
+ <a href="unit-price.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/unit-price.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</span><h3>단가 비교</h3><p>두 제품의 같은 수량당 가격 비교</p></div></a><button class="favorite" aria-label="단가 비교 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="coupon" class="tile c0">
+ <a href="coupon.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/coupon.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</span><h3>쿠폰 비교</h3><p>정액 쿠폰과 최대 할인 한도가 있는 정률 쿠폰</p></div></a><button class="favorite" aria-label="쿠폰 비교 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="recipe" class="tile c0">
+ <a href="recipe.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/recipe.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</span><h3>레시피 분량</h3><p>인원에 맞춰 재료의 양을 조절</p></div></a><button class="favorite" aria-label="레시피 분량 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="points" class="tile c0">
+ <a href="points.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/points.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</span><h3>포인트 적립</h3><p>구매 금액과 적립 비율로 포인트 계산</p></div></a><button class="favorite" aria-label="포인트 적립 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="subscription" class="tile c0">
+ <a href="subscription.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/subscription.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"></use></svg>일상·쇼핑</span><h3>구독료 비교</h3><p>월 결제와 연간 결제 중 절약되는 금액</p></div></a><button class="favorite" aria-label="구독료 비교 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="ratio" class="tile c1">
+ <a href="ratio.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/ratio.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>비중 계산기</h3><p>전체에서 일부가 차지하는 비율</p></div></a><button class="favorite" aria-label="비중 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="goal" class="tile c1">
+ <a href="goal.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/goal.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>목표 달성률</h3><p>진행률과 남은 수량을 한눈에</p></div></a><button class="favorite" aria-label="목표 달성률 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="basic" class="tile c1">
+ <a href="basic.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/basic.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>사칙연산</h3><p>두 수의 덧셈, 뺄셈, 곱셈, 나눗셈</p></div></a><button class="favorite" aria-label="사칙연산 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="proportion" class="tile c1">
+ <a href="proportion.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/proportion.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>비례식</h3><p>두 비율이 같아지는 미지수 찾기</p></div></a><button class="favorite" aria-label="비례식 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="power" class="tile c1">
+ <a href="power.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/power.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>거듭제곱</h3><p>밑과 지수로 제곱값 구하기</p></div></a><button class="favorite" aria-label="거듭제곱 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="triangle" class="tile c1">
+ <a href="triangle.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/triangle.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg>수학·비율</span><h3>직각삼각형</h3><p>두 직각변으로 빗변과 넓이 계산</p></div></a><button class="favorite" aria-label="직각삼각형 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="vat-reverse" class="tile c2">
+ <a href="vat-reverse.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/vat-reverse.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>부가세 역산</h3><p>세금 포함 금액에서 공급가액 분리</p></div></a><button class="favorite" aria-label="부가세 역산 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="break-even" class="tile c2">
+ <a href="break-even.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/break-even.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>손익분기점</h3><p>고정비를 회수하기 위한 판매 수량</p></div></a><button class="favorite" aria-label="손익분기점 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="deposit" class="tile c2">
+ <a href="deposit.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/deposit.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>예금 이자</h3><p>일정 기간 예치한 돈의 세전 단리 이자</p></div></a><button class="favorite" aria-label="예금 이자 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="savings" class="tile c2">
+ <a href="savings.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/savings.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>적금 이자</h3><p>매달 같은 금액을 넣는 적금 만기액</p></div></a><button class="favorite" aria-label="적금 이자 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="target-price" class="tile c2">
+ <a href="target-price.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/target-price.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>목표 판매가</h3><p>목표 마진을 확보하는 최소 판매가</p></div></a><button class="favorite" aria-label="목표 판매가 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="hourly" class="tile c2">
+ <a href="hourly.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/hourly.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg>금융·사업</span><h3>시간급 환산</h3><p>월 수입을 실작업 시간으로 나눈 값</p></div></a><button class="favorite" aria-label="시간급 환산 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="add-days" class="tile c3">
+ <a href="add-days.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/add-days.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>날짜 더하기</h3><p>기준일에서 며칠 전이나 후의 날짜</p></div></a><button class="favorite" aria-label="날짜 더하기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="weekdays" class="tile c3">
+ <a href="weekdays.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/weekdays.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>평일 수</h3><p>두 날짜 사이의 월요일부터 금요일까지</p></div></a><button class="favorite" aria-label="평일 수 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="age" class="tile c3">
+ <a href="age.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/age.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>만 나이</h3><p>생년월일과 기준일로 지난 생일 수 계산</p></div></a><button class="favorite" aria-label="만 나이 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="labor" class="tile c3">
+ <a href="labor.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/labor.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>작업비</h3><p>분 단위 작업 시간을 비용으로 환산</p></div></a><button class="favorite" aria-label="작업비 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="time" class="tile c3">
+ <a href="time.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/time.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>시간 변환</h3><p>분을 시간과 분으로 바꾸기</p></div></a><button class="favorite" aria-label="시간 변환 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="playback" class="tile c3">
+ <a href="playback.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/playback.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"></use></svg>날짜·시간</span><h3>배속 재생 시간</h3><p>강의와 영상 시청 시간 비교</p></div></a><button class="favorite" aria-label="배속 재생 시간 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="length" class="tile c4">
+ <a href="length.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/length.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>길이 변환</h3><p>인치, 피트, 센티미터와 거리 환산</p></div></a><button class="favorite" aria-label="길이 변환 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="mass" class="tile c4">
+ <a href="mass.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/mass.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>무게 변환</h3><p>그램, 킬로그램, 파운드 환산</p></div></a><button class="favorite" aria-label="무게 변환 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="volume" class="tile c4">
+ <a href="volume.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/volume.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>부피 변환</h3><p>리터, 세제곱미터, 미국 갤런 환산</p></div></a><button class="favorite" aria-label="부피 변환 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="speed" class="tile c4">
+ <a href="speed.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/speed.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>속도 변환</h3><p>시속과 초속, 노트 변환</p></div></a><button class="favorite" aria-label="속도 변환 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="files" class="tile c4">
+ <a href="files.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/files.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>파일 크기 변환</h3><p>MB와 MiB, 데이터 크기 환산</p></div></a><button class="favorite" aria-label="파일 크기 변환 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="temperature" class="tile c4">
+ <a href="temperature.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/temperature.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>온도 변환</h3><p>섭씨·화씨·켈빈을 한 번에</p></div></a><button class="favorite" aria-label="온도 변환 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="room" class="tile c4">
+ <a href="room.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/room.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>직사각형 면적</h3><p>방 가로와 세로로 면적과 평수 계산</p></div></a><button class="favorite" aria-label="직사각형 면적 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="circle" class="tile c4">
+ <a href="circle.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/circle.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>원 넓이</h3><p>반지름으로 면적과 원주 계산</p></div></a><button class="favorite" aria-label="원 넓이 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="box" class="tile c4">
+ <a href="box.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/box.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>상자 부피</h3><p>가로, 세로, 높이로 내부 용량 확인</p></div></a><button class="favorite" aria-label="상자 부피 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="tile" class="tile c4">
+ <a href="tile.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/tile.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>타일 수량</h3><p>여유분을 포함한 타일 장수와 박스 수</p></div></a><button class="favorite" aria-label="타일 수량 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="scale" class="tile c4">
+ <a href="scale.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/scale.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-ruler"></use></svg>단위·공간</span><h3>축척 계산기</h3><p>도면 길이를 실제 거리로 환산</p></div></a><button class="favorite" aria-label="축척 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="efficiency" class="tile c5">
+ <a href="efficiency.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/efficiency.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg>이동·여행</span><h3>연비 계산기</h3><p>실측 주행거리와 사용 연료로 계산</p></div></a><button class="favorite" aria-label="연비 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="travel" class="tile c5">
+ <a href="travel.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/travel.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg>이동·여행</span><h3>이동 시간</h3><p>평균 속도와 휴식 시간을 반영한 소요 시간</p></div></a><button class="favorite" aria-label="이동 시간 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="pace" class="tile c5">
+ <a href="pace.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/pace.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg>이동·여행</span><h3>러닝 페이스</h3><p>거리와 완주 기록으로 1km당 시간 계산</p></div></a><button class="favorite" aria-label="러닝 페이스 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="exchange" class="tile c5">
+ <a href="exchange.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/exchange.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg>이동·여행</span><h3>환율 계산기</h3><p>직접 입력한 환율과 수수료로 여행 경비 환산</p></div></a><button class="favorite" aria-label="환율 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="trip" class="tile c5">
+ <a href="trip.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/trip.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg>이동·여행</span><h3>여행 예산</h3><p>숙박·교통·식비를 합산한 인당 경비</p></div></a><button class="favorite" aria-label="여행 예산 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="print" class="tile c6">
+ <a href="print.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/print.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>인쇄 크기</h3><p>픽셀 수와 해상도에 맞는 인쇄 규격</p></div></a><button class="favorite" aria-label="인쇄 크기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="fee" class="tile c6">
+ <a href="fee.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/fee.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>원고료 계산기</h3><p>글자 수와 기준 단가로 원고료 산출</p></div></a><button class="favorite" aria-label="원고료 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="ctr" class="tile c6">
+ <a href="ctr.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/ctr.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>클릭률</h3><p>노출 대비 클릭 비율</p></div></a><button class="favorite" aria-label="클릭률 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="conversion" class="tile c6">
+ <a href="conversion.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/conversion.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>전환율</h3><p>방문 대비 전환 비율</p></div></a><button class="favorite" aria-label="전환율 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="roas" class="tile c6">
+ <a href="roas.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/roas.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>광고 수익률</h3><p>광고비 대비 발생한 매출 비율</p></div></a><button class="favorite" aria-label="광고 수익률 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="download" class="tile c6">
+ <a href="download.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/download.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>다운로드 시간</h3><p>용량과 전송 속도로 대기 시간 예상</p></div></a><button class="favorite" aria-label="다운로드 시간 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article>
+ <article data-id="clipboard" class="tile c6">
+ <a href="clipboard.html"><div class="preview"><img width="480" height="224" loading="lazy" alt="" src="thumbs/clipboard.webp"></div>
+ <div class="tilebody"><span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg>콘텐츠·IT</span><h3>복사 용량 계산기</h3><p>블로그 붙여넣기 전 내장 사진 크기 예측</p></div></a><button class="favorite" aria-label="복사 용량 계산기 즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button></article></div></div></main>
+<footer><div class="wrap"><strong>계산노트</strong><span>© KO9MA LAB</span><a href="index.html">전체 계산기</a><a href="webp.html">WebP 변환</a><a class="writeLink" href="../index.html">글 작업실</a><button id="privacy">저장 정보 관리</button></div></footer>
+<dialog id="prefs"><h2>이 기기의 저장 정보</h2><p>즐겨찾기와 최근에 연 계산기 이름은 현재 브라우저에만 저장합니다. 계산 입력값은 기록 목록에 남기지 않습니다. 작업실로 가져온 자료와 원고는 작업실에서 따로 관리합니다.</p><button id="clearHistory">최근 사용 지우기</button> <button id="closePrefs">닫기</button></dialog>
+<div id="toast" role="status" hidden></div></body></html>

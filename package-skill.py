@@ -9,7 +9,7 @@ name = 'one-write'
 source = 'blog-writing-studio'
 files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')
 index = (root/'index.html').read_text(encoding='utf-8')
-runtime = ['index.html', *re.findall(r'(?:src|href)="([\w-]+\.(?:js|css))', index)]
+runtime = ['index.html','capture-license.txt', *re.findall(r'(?:src|href)="([\w-]+\.(?:js|css))', index)]
 runtime += [f for f in files if re.fullmatch(r'fonts/Nanum(Gothic|Myeongjo)-(Regular.ttf|OFL.txt)', f)]
 target = root/'outputs'/f'{name}.zip'
 target.parent.mkdir(exist_ok=True)

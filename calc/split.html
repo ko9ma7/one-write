@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b604c"><title>더치페이 | 계산노트</title><meta name="description" content="나머지 1원까지 맞추는 모임 정산">
+<meta property="og:title" content="더치페이 | 계산노트"><meta property="og:description" content="나머지 1원까지 맞추는 모임 정산">
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="portal.css?v=130">
+<script defer src="icons.js"></script><script defer src="../calc-engine.js?v=130"></script>
+<script defer src="../capture-lib.js"></script>
+<script defer src="portal.js?v=130"></script>
+</head><body data-page="split">
+<header><div class="wrap head"><a class="brand" href="index.html"><b><svg class="ic" aria-hidden="true"><use href="#i-calculator"></use></svg></b>계산노트</a>
+<nav aria-label="서비스"><a href="index.html" class="">계산기 모음</a><a href="webp.html" class="">이미지 변환</a><a class="writeLink" href="../index.html">글 작업실<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></nav>
+<div class="personal"><a href="index.html#saved" aria-label="즐겨찾기"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg><span>즐겨찾기</span></a><a href="index.html#recent" aria-label="최근 사용"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw-clock"></use></svg><span>최근 사용</span></a></div></div></header>
+<main class="wrap">
+ <div class="crumb"><a href="index.html">계산기 모음</a><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"></use></svg><a href="index.html#group-0">일상·쇼핑</a></div>
+ <section class="detail c0">
+ <div class="title"><div><h1>더치페이</h1><p>나머지 1원까지 맞추는 모임 정산</p></div>
+ <button class="favorite" aria-label="즐겨찾기" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></button><button id="share"><svg class="ic" aria-hidden="true"><use href="#i-link"></use></svg> 링크 복사</button></div>
+ <div class="work"><section class="entry"><div class="row"><h2>값 입력</h2><button id="example"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg> 예시 복원</button></div>
+ <div id="fields"></div><a href="#receipt" id="jump"></a><div class="row entryfoot"><button id="clear">입력 지우기</button><button id="compare"><svg class="ic" aria-hidden="true"><use href="#i-columns-2"></use></svg> 비교 기준 저장</button></div></section>
+ <div class="right"><section id="receipt"><div id="result" role="status"></div><div id="breakdown"></div></section>
+ <div class="actions"><button class="primary" id="copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg> 결과 복사</button><button id="snap"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg> 이미지 저장</button><button id="send"><svg class="ic" aria-hidden="true"><use href="#i-pen-line"></use></svg> 글에 넣기</button></div>
+ <p id="notice">예시 값으로 계산했습니다. 입력한 값에 따라 바로 바뀝니다.</p></div></div>
+ <section class="comparison" hidden><div class="row"><h2>조건별 결과 비교</h2><button id="removeCompare">비교 닫기</button></div><div id="compareTable"></div></section>
+ <section class="schedule comparison" hidden><div class="row"><h2>기간별 내역</h2><button id="csv">CSV 저장</button></div>
+ <p>금액은 원 단위로 각각 반올림해 합계와 차이가 날 수 있어요.</p>
+ <div id="scheduleTable" tabindex="0" role="region" aria-label="기간별 내역 표"></div></section>
+ <section class="explanation"><h2><svg class="ic" aria-hidden="true"><use href="#i-book-open"></use></svg> 계산 방법</h2><p>총액을 인원수로 나눈 몫을 내고 나머지 인원은 1원씩 더 냅니다.</p>
+ <p id="sample"></p></section>
+ <h2>함께 쓰는 계산기</h2><div class="related"><a href="unit-price.html">단가 비교<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="coupon.html">쿠폰 비교<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="recipe.html">레시피 분량<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></section></main>
+<footer><div class="wrap"><strong>계산노트</strong><span>© KO9MA LAB</span><a href="index.html">전체 계산기</a><a href="webp.html">WebP 변환</a><a class="writeLink" href="../index.html">글 작업실</a><button id="privacy">저장 정보 관리</button></div></footer>
+<dialog id="prefs"><h2>이 기기의 저장 정보</h2><p>즐겨찾기와 최근에 연 계산기 이름은 현재 브라우저에만 저장합니다. 계산 입력값은 기록 목록에 남기지 않습니다. 작업실로 가져온 자료와 원고는 작업실에서 따로 관리합니다.</p><button id="clearHistory">최근 사용 지우기</button> <button id="closePrefs">닫기</button></dialog>
+<div id="toast" role="status" hidden></div></body></html>
